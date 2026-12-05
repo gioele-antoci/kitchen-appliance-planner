@@ -1,0 +1,637 @@
+(function () {
+  const STORAGE_KEY = "farmhouse_kitchen_planner_qc_v3";
+  const catalog = window.APPLIANCE_CATALOG || [];
+
+  const defaultState = {
+    activeCategoryId: catalog[0]?.id || "cooking",
+    activeTierFilter: "all", // "all" | 1 | 2 | 3
+    selections: {
+      cooking: "gaggenau-ci292602m",
+      refrigerator: "forno-maderno-60"
+    },
+    customPrices: {},
+    taxRate: 0.14975
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredClone(defaultState),
+        ...parsed,
+        selections: { ...defaultState.selections, ...(parsed.selections || {}) },
+        customPrices: { ...(parsed.customPrices || {}) }
+      };
+    } catch {
+      return structuredClone(defaultState);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  let state = loadState();
+
+  function formatCAD(amount) {
+    return new Intl.NumberFormat("en-CA", {
+      style: "currency",
+      currency: "CAD",
+      maximumFractionDigits: 0
+    }).format(amount);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getAllOptions(category) {
+    const out = [];
+    (category.tiers || []).forEach((tierGroup) => {
+      (tierGroup.options || []).forEach((opt) => {
+        out.push({
+          ...opt,
+          tier: tierGroup.tier,
+          tierLabel: tierGroup.tierLabel
+        });
+      });
+    });
+    return out;
+  }
+
+  function getSelectedOption(category) {
+    const selectedId = state.selections[category.id];
+    if (!selectedId) return null;
+    return getAllOptions(category).find((o) => o.id === selectedId) || null;
+  }
+
+  function getEffectivePrice(category) {
+    const selected = getSelectedOption(category);
+    if (!selected) return null;
+    const override = state.customPrices[category.id];
+    if (override !== undefined && override !== "" && !Number.isNaN(Number(override))) {
+      return Math.max(0, Number(override));
+    }
+    return selected.priceCAD;
+  }
+
+  function getTierPriceRange(tierGroup) {
+    const prices = (tierGroup.options || []).map((o) => o.priceCAD);
+    if (!prices.length) return "";
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    return min === max ? `${formatCAD(min)} CAD` : `${formatCAD(min)} – ${formatCAD(max)} CAD`;
+  }
+
+  function renderSidebar() {
+    const listEl = document.getElementById("categoryList");
+    listEl.innerHTML = catalog
+      .map((cat) => {
+        const isActive = cat.id === state.activeCategoryId;
+        const selected = getSelectedOption(cat);
+        const price = getEffectivePrice(cat);
+        const optionCount = getAllOptions(cat).length;
+        const pillClass = cat.status === "ready" ? "ready" : "upcoming";
+        const pillText = cat.status === "ready" ? `${optionCount} opts` : "Next";
+
+        let subline = "Not selected yet";
+        let subClass = "";
+        if (cat.status !== "ready") {
+          subline = "Coming up next";
+        } else if (selected) {
+          subline = `T${selected.tier} · ${selected.brand} (${formatCAD(price)})`;
+          subClass = "accent";
+        }
+
+        return `
+          <button
+            type="button"
+            class="cat-btn ${isActive ? "active" : ""}"
+            data-cat-id="${escapeHtml(cat.id)}"
+          >
+            <div class="cat-btn-top">
+              <span class="cat-name">${escapeHtml(cat.name)}</span>
+              <span class="cat-pill ${pillClass}">${pillText}</span>
+            </div>
+            <span class="cat-picked ${subClass}">${escapeHtml(subline)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    listEl.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeCategoryId = btn.dataset.catId;
+        state.activeTierFilter = "all";
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderMain() {
+    const mainEl = document.getElementById("mainContent");
+    const cat = catalog.find((c) => c.id === state.activeCategoryId) || catalog[0];
+    if (!cat) return;
+
+    const selectedOptId = state.selections[cat.id] || null;
+    const allOptions = getAllOptions(cat);
+
+    let bodyHtml = "";
+    if (cat.status !== "ready" || !allOptions.length) {
+      bodyHtml = `
+        <section class="upcoming-box">
+          <span class="meta-tag">Queued for Research</span>
+          <h3 class="upcoming-title">${escapeHtml(cat.name)} — Ready When You Are</h3>
+          <p class="upcoming-text">${escapeHtml(cat.description)}</p>
+          <p class="upcoming-text" style="font-size: 14px;">
+            Ask in chat whenever you're ready to research <strong>${escapeHtml(
+              cat.name
+            )}</strong> and we'll add Greater Montreal (QC) options across 3 tiers right here.
+          </p>
+        </section>
+      `;
+    } else {
+      // Tier filter tabs
+      const filterButtons = [
+        { val: "all", label: `All Tiers (${allOptions.length})` },
+        ...cat.tiers.map((tg) => ({
+          val: String(tg.tier),
+          label: `Tier ${tg.tier} (${tg.options.length})`
+        }))
+      ]
+        .map((f) => {
+          const isAct = String(state.activeTierFilter) === f.val;
+          return `<button type="button" class="tier-filter-btn ${isAct ? "active" : ""}" data-tier-filter="${f.val}">${escapeHtml(
+            f.label
+          )}</button>`;
+        })
+        .join("");
+
+      const visibleTiers =
+        state.activeTierFilter === "all"
+          ? cat.tiers
+          : cat.tiers.filter((tg) => String(tg.tier) === String(state.activeTierFilter));
+
+      const tierSectionsHtml = visibleTiers
+        .map((tg) => {
+          const multiCount = tg.options.length;
+          const cardsHtml = tg.options
+            .map((opt) => {
+              const isSelected = selectedOptId === opt.id;
+              const prosHtml = (opt.pros || [])
+                .map((p) => `<li>${escapeHtml(p)}</li>`)
+                .join("");
+              const consHtml = (opt.cons || [])
+                .map((c) => `<li>${escapeHtml(c)}</li>`)
+                .join("");
+
+              const photoHtml = opt.image
+                ? `
+                  <div class="tier-photo-wrap">
+                    <img
+                      class="tier-photo"
+                      src="${escapeHtml(opt.image)}"
+                      alt="${escapeHtml(opt.brand)} ${escapeHtml(opt.model)}"
+                      loading="lazy"
+                    />
+                  </div>
+                `
+                : "";
+
+              const diffHtml = opt.diffHighlight
+                ? `
+                  <div class="diff-callout">
+                    <span class="diff-callout-label">
+                      ${multiCount > 1 ? `Why pick this in Tier ${tg.tier}` : `Tier ${tg.tier} Highlight`}
+                    </span>
+                    <p class="diff-callout-text">${escapeHtml(opt.diffHighlight)}</p>
+                  </div>
+                `
+                : "";
+
+              return `
+                <article class="tier-card ${isSelected ? "selected" : ""}">
+                  <div class="tier-header">
+                    <span class="tier-label">Tier ${tg.tier}</span>
+                    <span class="tier-badge">${escapeHtml(opt.badge)}</span>
+                  </div>
+
+                  ${photoHtml}
+
+                  <div class="tier-identity">
+                    <span class="tier-brand">${escapeHtml(opt.brand)}</span>
+                    <h3 class="tier-model">${escapeHtml(opt.model)}</h3>
+                    <span class="tier-sku">${escapeHtml(opt.sku)}</span>
+                  </div>
+
+                  <div class="tier-price-block">
+                    <div class="tier-price">
+                      ${formatCAD(opt.priceCAD)}<span class="tier-price-cad">CAD</span>
+                    </div>
+                    <div class="tier-price-note">${escapeHtml(opt.priceNote)}</div>
+                  </div>
+
+                  ${diffHtml}
+
+                  <div class="tier-highlights">
+                    <div>
+                      <div class="highlight-section-title">Why it works</div>
+                      <ul class="bullet-list pros">${prosHtml}</ul>
+                    </div>
+                    <div>
+                      <div class="highlight-section-title">Keep in mind</div>
+                      <ul class="bullet-list cons">${consHtml}</ul>
+                    </div>
+                  </div>
+
+                  <div class="tier-actions">
+                    <button
+                      type="button"
+                      class="select-btn"
+                      data-select-cat="${escapeHtml(cat.id)}"
+                      data-select-opt="${escapeHtml(opt.id)}"
+                    >
+                      ${isSelected ? "Selected for Kitchen ✓" : "Select This Option"}
+                    </button>
+                    <a
+                      class="tier-link"
+                      href="${escapeHtml(opt.url)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View Official Product Page ↗
+                    </a>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
+          return `
+            <section class="tier-group" aria-label="${escapeHtml(tg.tierLabel)}">
+              <div class="tier-group-head">
+                <div class="tier-group-title-row">
+                  <h3 class="tier-group-title">${escapeHtml(tg.tierLabel)}</h3>
+                  <span class="tier-group-range">${escapeHtml(getTierPriceRange(tg))}</span>
+                </div>
+                <p class="tier-group-summary">${escapeHtml(tg.tierSummary || "")}</p>
+              </div>
+              <div class="tiers-grid ${multiCount === 1 ? "single-col-cap" : ""}">
+                ${cardsHtml}
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      // Comparison options (respects active tier filter!)
+      const compOptions = visibleTiers.flatMap((tg) =>
+        tg.options.map((opt) => ({ ...opt, tier: tg.tier }))
+      );
+
+      const headerColsHtml = compOptions
+        .map((opt) => {
+          const isSel = selectedOptId === opt.id;
+          return `<th class="${isSel ? "col-selected" : ""}">
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);">Tier ${opt.tier}</div>
+            ${escapeHtml(opt.brand)}
+            <div style="font-weight: 400; font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+              ${formatCAD(opt.priceCAD)} CAD
+            </div>
+          </th>`;
+        })
+        .join("");
+
+      const matrixRowsHtml = (cat.comparisonRows || [])
+        .map((row) => {
+          const cells = compOptions
+            .map((opt) => {
+              const isSel = selectedOptId === opt.id;
+              return `<td class="${isSel ? "col-selected" : ""}">${escapeHtml(
+                opt[row.key] || "—"
+              )}</td>`;
+            })
+            .join("");
+          return `
+            <tr>
+              <td class="row-label">${escapeHtml(row.label)}</td>
+              ${cells}
+            </tr>
+          `;
+        })
+        .join("");
+
+      const mobileMatrixHtml = (cat.comparisonRows || [])
+        .map((row) => {
+          const items = compOptions
+            .map((opt) => {
+              const isSel = selectedOptId === opt.id;
+              return `
+                <div class="m-comp-item ${isSel ? "selected" : ""}">
+                  <div class="m-comp-tier">T${opt.tier} · ${escapeHtml(opt.brand)} (${formatCAD(
+                opt.priceCAD
+              )})</div>
+                  <div class="m-comp-val">${escapeHtml(opt[row.key] || "—")}</div>
+                </div>
+              `;
+            })
+            .join("");
+          return `
+            <div class="m-comp-group">
+              <div class="m-comp-label">${escapeHtml(row.label)}</div>
+              <div class="m-comp-items">${items}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const compScopeLabel =
+        state.activeTierFilter === "all"
+          ? `Comparing all ${compOptions.length} options · Filter by tier above to compare within a single tier`
+          : `Comparing ${compOptions.length} option${compOptions.length === 1 ? "" : "s"} inside Tier ${state.activeTierFilter}`;
+
+      bodyHtml = `
+        <div class="tier-filter-bar" role="tablist" aria-label="Filter by price tier">
+          ${filterButtons}
+        </div>
+
+        ${tierSectionsHtml}
+
+        <section class="comparison-card" aria-label="Detailed specification comparison">
+          <div class="comparison-head">
+            <h3 class="comparison-title">Side-by-Side Comparison</h3>
+            <span class="comparison-sub">${escapeHtml(compScopeLabel)}</span>
+          </div>
+          <div class="table-scroll desktop-only-table">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Specification</th>
+                  ${headerColsHtml}
+                </tr>
+              </thead>
+              <tbody>
+                ${matrixRowsHtml}
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-comp-list">
+            ${mobileMatrixHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    mainEl.innerHTML = `
+      <section class="category-hero">
+        <div class="category-meta">
+          <span class="meta-tag">${escapeHtml(cat.subtitle)}</span>
+        </div>
+        <h2 class="category-title">${escapeHtml(cat.name)}</h2>
+        <p class="category-desc">${escapeHtml(cat.description)}</p>
+      </section>
+      ${bodyHtml}
+    `;
+
+    mainEl.querySelectorAll(".tier-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.tierFilter;
+        state.activeTierFilter = val === "all" ? "all" : Number(val);
+        saveState();
+        renderMain();
+      });
+    });
+
+    mainEl.querySelectorAll(".select-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const catId = btn.dataset.selectCat;
+        const optId = btn.dataset.selectOpt;
+        if (state.selections[catId] === optId) {
+          delete state.selections[catId];
+          delete state.customPrices[catId];
+        } else {
+          state.selections[catId] = optId;
+          delete state.customPrices[catId];
+        }
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderSummary() {
+    const listEl = document.getElementById("summaryList");
+    const totalsEl = document.getElementById("summaryTotals");
+
+    let subtotal = 0;
+    let selectedCount = 0;
+    const readyCount = catalog.filter((c) => c.status === "ready").length;
+
+    listEl.innerHTML = catalog
+      .map((cat) => {
+        const selected = getSelectedOption(cat);
+        const effectivePrice = getEffectivePrice(cat);
+
+        if (selected && effectivePrice !== null) {
+          subtotal += effectivePrice;
+          selectedCount += 1;
+        }
+
+        const overrideVal =
+          state.customPrices[cat.id] !== undefined ? state.customPrices[cat.id] : "";
+
+        return `
+          <div class="summary-row">
+            <div class="summary-row-top">
+              <span class="summary-cat" data-jump-cat="${escapeHtml(cat.id)}">
+                ${escapeHtml(cat.name)}
+              </span>
+              <span class="summary-price ${selected ? "" : "muted"}">
+                ${selected ? formatCAD(effectivePrice) : cat.status === "ready" ? "Unselected" : "TBD"}
+              </span>
+            </div>
+            <div class="summary-model">
+              ${
+                selected
+                  ? `Tier ${selected.tier} · ${escapeHtml(selected.brand)} (${escapeHtml(
+                      selected.sku
+                    )})`
+                  : cat.status === "ready"
+                  ? "Choose an option to include"
+                  : "Pending research"
+              }
+            </div>
+            ${
+              selected
+                ? `
+              <div class="custom-price-wrap">
+                <span class="custom-price-label">Quote override:</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="50"
+                  class="custom-price-input"
+                  data-override-cat="${escapeHtml(cat.id)}"
+                  placeholder="${selected.priceCAD}"
+                  value="${escapeHtml(overrideVal)}"
+                  aria-label="Custom CAD quote for ${escapeHtml(cat.name)}"
+                />
+              </div>
+            `
+                : ""
+            }
+          </div>
+        `;
+      })
+      .join("");
+
+    const taxRate = Number(state.taxRate) || 0;
+    const taxAmount = subtotal * taxRate;
+    const grandTotal = subtotal + taxAmount;
+    const taxPctLabel =
+      taxRate === 0
+        ? "Before tax"
+        : `Incl. ${(taxRate * 100).toFixed(taxRate === 0.14975 ? 3 : 0)}% tax`;
+
+    totalsEl.innerHTML = `
+      <div class="total-line">
+        <span>Selected Categories</span>
+        <span>${selectedCount} / ${catalog.length} (${readyCount} researched)</span>
+      </div>
+      <div class="total-line">
+        <span>Appliances Subtotal</span>
+        <span>${formatCAD(subtotal)}</span>
+      </div>
+      <div class="total-line">
+        <span>Est. Tax (${(taxRate * 100).toFixed(taxRate === 0.14975 ? 3 : 0)}%)</span>
+        <span>${formatCAD(taxAmount)}</span>
+      </div>
+      <div class="total-line grand">
+        <span>Total (CAD)</span>
+        <span class="total-amount-grand">${formatCAD(grandTotal)}</span>
+      </div>
+    `;
+
+    // Sync mobile sticky bottom bar
+    const mobileBarMeta = document.getElementById("mobileBarMeta");
+    const mobileBarTotal = document.getElementById("mobileBarTotal");
+    if (mobileBarMeta && mobileBarTotal) {
+      mobileBarMeta.textContent = `${selectedCount} selected · ${taxPctLabel}`;
+      mobileBarTotal.textContent = `${formatCAD(grandTotal)} CAD`;
+    }
+
+    listEl.querySelectorAll("[data-jump-cat]").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.activeCategoryId = el.dataset.jumpCat;
+        state.activeTierFilter = "all";
+        closeMobileDrawer();
+        saveState();
+        renderAll();
+      });
+    });
+
+    listEl.querySelectorAll(".custom-price-input").forEach((input) => {
+      input.addEventListener("change", () => {
+        const catId = input.dataset.overrideCat;
+        const val = input.value.trim();
+        if (val === "") {
+          delete state.customPrices[catId];
+        } else {
+          state.customPrices[catId] = Number(val);
+        }
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderPresetButtons() {
+    const readyCats = catalog.filter((c) => c.status === "ready");
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      const presetTier = Number(btn.dataset.preset);
+      const allMatch =
+        readyCats.length > 0 &&
+        readyCats.every((c) => {
+          const sel = getSelectedOption(c);
+          return sel && sel.tier === presetTier;
+        });
+      btn.classList.toggle("active", allMatch);
+    });
+  }
+
+  function renderAll() {
+    renderSidebar();
+    renderMain();
+    renderSummary();
+    renderPresetButtons();
+  }
+
+  // Global controls
+  const taxSelect = document.getElementById("taxSelect");
+  taxSelect.value = String(state.taxRate);
+  taxSelect.addEventListener("change", () => {
+    state.taxRate = Number(taxSelect.value);
+    saveState();
+    renderSummary();
+  });
+
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tierNum = Number(btn.dataset.preset);
+      catalog.forEach((cat) => {
+        if (cat.status === "ready") {
+          const tg = (cat.tiers || []).find((t) => t.tier === tierNum);
+          if (tg && tg.options && tg.options.length) {
+            state.selections[cat.id] = tg.options[0].id;
+            delete state.customPrices[cat.id];
+          }
+        }
+      });
+      saveState();
+      renderAll();
+    });
+  });
+
+  // Mobile budget drawer
+  const summaryPanel = document.getElementById("summaryPanel");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
+  const openDrawerBtn = document.getElementById("openDrawerBtn");
+  const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+
+  function openMobileDrawer() {
+    summaryPanel.classList.add("drawer-open");
+    drawerBackdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMobileDrawer() {
+    summaryPanel.classList.remove("drawer-open");
+    drawerBackdrop.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  if (openDrawerBtn) openDrawerBtn.addEventListener("click", openMobileDrawer);
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeMobileDrawer);
+  if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeMobileDrawer);
+
+  document.getElementById("clearSelectionsBtn").addEventListener("click", () => {
+    state.selections = {};
+    state.customPrices = {};
+    saveState();
+    renderAll();
+  });
+
+  renderAll();
+})();
