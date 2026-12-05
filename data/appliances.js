@@ -97,19 +97,19 @@ window.APPLIANCE_CATALOG = [
       },
       {
         tier: 3,
-        tierLabel: "Tier 3 · Architectural",
-        tierSummary: "True flush-mount zero-crack glass: choose between magnetic dial matte glass or full-surface pan tracking.",
+        tierLabel: "Tier 3 · Architectural & Full 36″ Range",
+        tierSummary: "$7,699 – $11,249 CAD — compare zero-crack flush cooktops (Gaggenau / Miele) against an all-in-one 36″ Bertazzoni Induction Range (replaces separate wall oven).",
         options: [
           {
             id: "gaggenau-ci292602m",
             badge: "Matte + Magnetic Dial",
-            diffHighlight: "Non-reflective matte black glass + removable magnetic Twist-Pad dial (~$3.5k less than Miele).",
+            diffHighlight: "Non-reflective matte black glass + removable magnetic Twist-Pad dial; true zero-crack flush mount (~$3.5k less than Miele).",
             brand: "Gaggenau",
             model: "200 Series 36″ Matte Black Flex Induction Cooktop",
             sku: "CI292602M",
             image: "images/gaggenau-ci292602m.webp",
             priceCAD: 7699,
-            priceNote: "Approx. CAD (Montreal luxury dealer quote)",
+            priceNote: "Approx. CAD (Montreal luxury dealer quote · Cooktop only)",
             installType: "True Flush-Mount (Milled level into stone)",
             crackProfile: "Zero cracks · 100% level with stone + hairline silicone seal",
             controls: "Removable Magnetic Twist-Pad Knob (tactile dial, wipes flat)",
@@ -132,15 +132,46 @@ window.APPLIANCE_CATALOG = [
             url: "https://www.gaggenau.com/us/products/list/CI292602M"
           },
           {
+            id: "bertazzoni-mas365inmxv",
+            badge: "All-in-One 36″ Range · Analog Gauge",
+            diffHighlight: "ALL-IN-ONE 36″ Induction Cooktop + 5.9 cu. ft. Dual-Convection Oven ($8,729 CAD) — replaces separate wall oven! Trade-off: freestanding range has side gaps.",
+            brand: "Bertazzoni",
+            model: "Master Series 36″ Stainless Steel Induction Range (Cooktop + Oven)",
+            sku: "MAS365INMXV",
+            image: "images/bertazzoni-mas365inmxv.jpg",
+            priceCAD: 8729,
+            priceNote: "$8,729 CAD at JC Perreault / Corbeil · Pro Air-Fry + Griddle variant (PRO365ICFEPXT): $14,849 CAD",
+            installType: "Freestanding 36″ All-in-One Range (Cooktop + 5.9 cu. ft. Oven)",
+            crackProfile: "Has vertical side gaps beside cabinets (can add stainless stove-gap trim strips)",
+            controls: "Heavy Physical Metal Knobs + Signature Round Analog Temperature Gauge",
+            surface: "Ceramic Glass 5-Zone Induction Top + Pro Stainless Steel Body",
+            zones: "5 induction zones (Bridge + Boost) + 5.9 cu. ft. Dual-Convection Oven",
+            lightStoneFit:
+              "Classic Italian country-pro centerpiece with analog gauge & heavy knobs—anchors a light quartz/quartzite kitchen under a wood mantel hood.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers (MTL / Laval / Brossard)",
+            pros: [
+              "Replaces BOTH cooktop AND wall oven for $8,729 CAD (saves $4k–$10k vs separate units; leave Wall Oven unselected in budget)",
+              "Iconic farmhouse/heritage analog temp gauge + real metal knobs",
+              "Massive 5.9 cu. ft. dual-convection oven fits big holiday roasts & sheet pans"
+            ],
+            cons: [
+              "Freestanding range = vertical side cracks beside cabinets/counters",
+              "Master Series lacks self-clean & Air Fry (step up to Pro PRO365ICFEPXT at $14,849 for self-clean + Air Fry + griddle)",
+              "No built-in microwave/speed oven (pair with a hidden microwave drawer)"
+            ],
+            url: "https://ca.bertazzoni.com"
+          },
+          {
             id: "miele-km7747fl",
             badge: "Full-Surface + White LEDs",
-            diffHighlight: "True full-surface cooking (place up to 6 pans anywhere freely) + ultra-hard DiamondFinish glass & white LEDs.",
+            diffHighlight: "True full-surface cooking (place up to 6 pans anywhere freely) + ultra-hard DiamondFinish glass & white LEDs (cooktop only).",
             brand: "Miele",
             model: "36″ Full-Surface Induction Cooktop (DiamondFinish)",
             sku: "KM 7747 FL",
             image: "images/miele-km7747fl.png",
             priceCAD: 11249,
-            priceNote: "Promo CAD ($12,499 regular on miele.ca)",
+            priceNote: "Promo CAD ($12,499 regular on miele.ca · Cooktop only)",
             installType: "True Flush-Mount or Proud-Mount",
             crackProfile: "Zero cracks when flush-mounted · Hairline silicone perimeter",
             controls: "SmartSelect White numerical sliders (follow each pan automatically)",
