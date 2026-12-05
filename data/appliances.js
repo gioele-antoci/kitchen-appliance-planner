@@ -518,12 +518,198 @@ window.APPLIANCE_CATALOG = [
   },
   {
     id: "wall-oven",
-    name: "Wall Oven",
-    subtitle: "30″ Single or Double Built-In Wall Oven",
-    status: "upcoming",
+    name: "Wall Oven + Speed",
+    subtitle: "30″ Built-In Wall Oven + Microwave / Speed Oven Combo",
+    status: "ready",
     description:
-      "Required when pairing with a cooktop or rangetop. We will compare 3 Quebec tiers in matte white/brass, stainless, and flush-integrated European styling.",
-    tiers: []
+      "Designed to handle both your main oven and microwave/speed oven in one tall 30″ cabinet—eliminating the need for a separate countertop or drawer microwave. Compares farmhouse White + Brass French-Door stacks, physical knobs, Air Fry, and Steam-Assist across Greater Montreal (QC).",
+    comparisonRows: [
+      { key: "finishDoor", label: "Finish & Door Style" },
+      { key: "controls", label: "Controls (Knobs vs. Touch)" },
+      { key: "upperUnit", label: "Upper Speed / Microwave" },
+      { key: "cookingModes", label: "Convection, Air Fry & Steam" },
+      { key: "capacity", label: "Main Oven Capacity" },
+      { key: "farmhouseFit", label: "Farmhouse Kitchen Fit" },
+      { key: "canadaAvailability", label: "Greater Montreal Dealers (QC)" }
+    ],
+    tiers: [
+      {
+        tier: 1,
+        tierLabel: "Tier 1 · Farmhouse Value",
+        tierSummary: "$4,899 – $5,999 CAD — choose a White + Antique Brass French-Door knob stack (Montreal brand) or a German single-chassis stainless combo.",
+        options: [
+          {
+            id: "forno-asti-stack",
+            badge: "White + Brass · French Door · Knobs",
+            diffHighlight: "Hits White + Antique Brass, French Doors, physical brass knobs, Air Fry & stacked microwave/convection for ~$4,899 CAD combined.",
+            brand: "Forno",
+            model: "Asti 30″ French-Door Oven + Oliena 30″ Microwave/Convection Stack",
+            sku: "FBOEL1333-30WHT + FMWDR3093-30WHT",
+            image: "images/forno-asti-fboel1333-wht.jpg",
+            priceCAD: 4899,
+            priceNote: "Combined est. CAD (~$3,800 oven + ~$1,099 built-in microwave/convection)",
+            finishDoor: "White + Antique Brass · One-Handed French Doors",
+            controls: "Mechanical Antique Brass Knobs + Compact Digital Display",
+            upperUnit: "Oliena 30″ 1.6 cu. ft. Microwave (1,000W) + 1,700W True Convection",
+            cookingModes: "True Convection + Air Fry + Sous Vide (no plumbed steam)",
+            capacity: "3.68 cu. ft. main oven cavity",
+            farmhouseFit:
+              "Matches the Forno White + Antique Brass split fridge perfectly—pure country-farmhouse focal point.",
+            canadaAvailability:
+              "Home Depot Canada, Canadian Appliance Source (MTL / Laval), Leon's, The Brick (Forno HQ in Montreal)",
+            pros: [
+              "Only sub-$5k option with French Doors, White + Antique Brass, AND physical knobs",
+              "Includes Air Fry, True Convection, and stacked microwave/convection oven",
+              "Montreal-headquartered brand with strong value"
+            ],
+            cons: [
+              "Smaller 3.68 cu. ft. main cavity than Café (5.0) or Bosch (4.6)",
+              "Two separate stacked units (requires standard shelf framing in cabinet)",
+              "No Steam-Assist baking mode"
+            ],
+            url: "https://forno.ca"
+          },
+          {
+            id: "bosch-hbl8753uc",
+            badge: "Single-Chassis German Combo",
+            diffHighlight: "One bolted-together 30″ chassis, bigger 4.6 cu. ft. oven, and top-tier Quebec service network (stainless drop-down door).",
+            brand: "Bosch 800 Series",
+            model: "30″ Built-In Wall Oven + Speed Oven Combo",
+            sku: "HBL8753UC",
+            image: "images/bosch-hbl8753uc.webp",
+            priceCAD: 5999,
+            priceNote: "Corbeil ~$5,900 · JC Perreault ~$6,049 CAD (Black Stainless HBL8743UC ~$6,299)",
+            finishDoor: "Stainless Steel (or Black Stainless) · QuietClose® Drop-Down Door",
+            controls: "Glass Touch Controls (no physical knobs)",
+            upperUnit: "2-in-1 SpeedChef® Microwave + Convection Speed Oven",
+            cookingModes: "Genuine European Convection + Self-Clean + Telescopic Rack (no steam)",
+            capacity: "4.6 cu. ft. main oven cavity",
+            farmhouseFit:
+              "Clean, understated stainless steel that pairs effortlessly with Bosch 800 fridges and custom wood hoods.",
+            canadaAvailability:
+              "Corbeil Électroménagers (MTL / Laval / Brossard), JC Perreault, Tanguay",
+            pros: [
+              "Single factory-integrated combo unit (cleanest cabinet cutout)",
+              "Larger 4.6 cu. ft. oven with smooth QuietClose® door & telescopic rack",
+              "Proven reliability & easy local servicing across Greater Montreal"
+            ],
+            cons: [
+              "Drop-down door (not French-door side-swing)",
+              "Touchscreen only, stainless exterior (not Matte White + Brass)",
+              "No built-in Steam-Assist"
+            ],
+            url: "https://www.bosch-home.ca"
+          }
+        ]
+      },
+      {
+        tier: 2,
+        tierLabel: "Tier 2 · Iconic Modern Farmhouse",
+        tierSummary: "$9,598 CAD — full-size 5.0 cu. ft. Matte White + Brushed Brass French-Door oven stacked with Café's 5-in-1 Advantium® Speed Oven.",
+        options: [
+          {
+            id: "cafe-french-door-advantium",
+            badge: "Matte White + Brass · 5-in-1 Speed",
+            diffHighlight: "Full 5.0 cu. ft. Matte White + Brushed Brass French-Door oven + No-Preheat Air Fry + legendary Advantium® 5-in-1 Speed Oven.",
+            brand: "Café",
+            model: "30″ French-Door Wall Oven + 30″ Advantium® Speed Oven Stack",
+            sku: "CTS90FP4NW2 + CSB913P4NW2",
+            image: "images/cafe-cts90fp4nw2.jpg",
+            priceCAD: 9598,
+            priceNote: "Combined sale CAD ($5,399 oven + $4,199 Advantium · bundle promos often save $400–$800)",
+            finishDoor: "Matte White + Brushed Brass/Bronze · One-Handed French Doors",
+            controls: "7″ Full-Color Touchscreen + SmartHQ Wi-Fi (no physical knobs)",
+            upperUnit: "Advantium® 5-in-1 Speed Oven (Microwave + Convection + Toaster + Warmer + Speed-Cook)",
+            cookingModes: "True European Direct-Air Convection + No-Preheat Air Fry + Precision Cooking + Self-Clean",
+            capacity: "5.0 cu. ft. main oven cavity (largest in lineup) + roller rack",
+            farmhouseFit:
+              "The quintessential modern farmhouse centerpiece—pairs seamlessly with Café Matte White + Brass fridge & light quartzite.",
+            canadaAvailability:
+              "Germain Larivière (Laval / Brossard), Canadian Appliance Source (MTL / Laval), Home Depot Canada, Leon's",
+            pros: [
+              "Huge 5.0 cu. ft. French-Door oven with one-handed simultaneous door opening",
+              "Advantium® 5-in-1 upper oven cooks 2–4× faster and replaces toaster + microwave",
+              "Matte White + Brushed Brass finish with No-Preheat Air Fry & heavy glide rack"
+            ],
+            cons: [
+              "Touchscreen interface (no mechanical knobs)",
+              "No plumbed Steam-Assist baking mode",
+              "Nearly 2× the price of the Forno white/brass stack"
+            ],
+            url: "https://www.cafeappliances.ca"
+          }
+        ]
+      },
+      {
+        tier: 3,
+        tierLabel: "Tier 3 · Luxury Steam & Pro Knobs",
+        tierSummary: "$11,959 – $15,529 CAD — step up to true Steam-Assist baking (Bertazzoni) or a heavy pro-knob Triple Combo with warming drawer (Thermador).",
+        options: [
+          {
+            id: "bertazzoni-fpro30covtx",
+            badge: "True Steam-Assist + Air Fry",
+            diffHighlight: "Adds true Steam-Assist baking (crusty sourdough & juicy roasts) + Air Fry + Speed Oven in Stainless or Matte Carbonio.",
+            brand: "Bertazzoni",
+            model: "30″ Professional Speed Oven + Steam-Assist Convection Combo",
+            sku: "FPRO30COVTX / FPRO30COVTC",
+            image: "images/bertazzoni-fpro30covtx.jpg",
+            priceCAD: 11959,
+            priceNote: "$11,959 CAD at JC Perreault (Stainless or Matte Carbonio Graphite)",
+            finishDoor: "Stainless Steel or Matte Carbonio Graphite · Drop-Down Doors",
+            controls: "8.8″ Full-Touch TFT Display + Bertazzoni Assistant + Wi-Fi",
+            upperUnit: "1.6 cu. ft. Built-In Microwave / Convection Speed Oven",
+            cookingModes: "True Steam-Assist Convection + Air Fry + Self-Clean + Telescopic Racks",
+            capacity: "4.8 cu. ft. main oven cavity",
+            farmhouseFit:
+              "Italian architectural styling—matches the Bertazzoni induction rangetop in Stainless or Matte Carbonio.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers (MTL / Laval / Brossard)",
+            pros: [
+              "True Steam-Assist mode for bakery-crust bread and moist roasts",
+              "Includes Air Fry, Speed Oven, and generous 4.8 cu. ft. cavity",
+              "Available in matte dark Carbonio finish to match matte induction glass"
+            ],
+            cons: [
+              "Drop-down doors and touch controls (no French door or knobs)",
+              "Often special-order lead time in Quebec",
+              "Not offered in Matte White + Brass"
+            ],
+            url: "https://ca.bertazzoni.com"
+          },
+          {
+            id: "thermador-podmcw31w",
+            badge: "Pro Metal Knobs · Triple Combo",
+            diffHighlight: "Heavy commercial physical metal knobs + Speed Oven + Convection Oven with Rotisserie + Warming Drawer (One-Two-Free promo eligible).",
+            brand: "Thermador",
+            model: "30″ Professional Series Triple Combination Wall Oven",
+            sku: "PODMCW31W",
+            image: "images/thermador-podmcw31w.webp",
+            priceCAD: 15529,
+            priceNote: "MSRP CAD · Eligible for Thermador 'One-Two-Free' Quebec package promos",
+            finishDoor: "Commercial-Style Stainless Steel · SoftClose® Drop-Down Doors",
+            controls: "Heavy Physical Metal Pro Knobs + Crisp Gray LCD Displays",
+            upperUnit: "Speed/Microwave Convection Oven (top) + Warming Drawer (bottom)",
+            cookingModes: "True Convection + Built-In Rotisserie + Fast 2-Hr Self-Clean + Full-Extension Racks",
+            capacity: "4.5 cu. ft. main oven + 1.6 cu. ft. speed oven + warming drawer",
+            farmhouseFit:
+              "Chunky commercial-pro metal knobs & handles bring classic country-chef presence to tall shaker cabinetry.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Germain Larivière (Laval / Brossard DIX30), Corbeil, Tanguay",
+            pros: [
+              "Substantial physical metal knobs on both the speed oven and main oven",
+              "3-in-1 tower: Speed/Microwave + Full Convection w/ Rotisserie + Warming Drawer",
+              "Qualifies for Thermador package rebates (free dishwasher/hood with fridge)"
+            ],
+            cons: [
+              "Highest price point ($15.5k MSRP)",
+              "Stainless steel drop-down doors (no White + Brass or French door)",
+              "No dedicated steam-assist mode (Masterpiece steam combo is separate)"
+            ],
+            url: "https://www.thermador.ca"
+          }
+        ]
+      }
+    ]
   },
   {
     id: "hood",
