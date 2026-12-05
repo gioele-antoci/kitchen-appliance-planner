@@ -11,10 +11,95 @@
       refrigerator: "forno-maderno-60"
     },
     customPrices: {},
-    taxRate: 0.14975
+    taxRate: 0.14975,
+    updatedAt: 0
   };
 
+  let serverSyncAvailable = false;
+  let serverSyncTimer = null;
+
+  function encodeSharePayload(st) {
+    try {
+      const payload = {
+        s: st.selections || {},
+        p: st.customPrices || {},
+        t: st.taxRate
+      };
+      const json = JSON.stringify(payload);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    } catch {
+      return "";
+    }
+  }
+
+  function decodeSharePayload(hashStr) {
+    try {
+      const match = String(hashStr || "").match(/#s=([A-Za-z0-9\-_]+)/);
+      if (!match) return null;
+      let b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const json = new TextDecoder().decode(bytes);
+      const parsed = JSON.parse(json);
+      if (!parsed || typeof parsed !== "object") return null;
+      return {
+        selections: parsed.s && typeof parsed.s === "object" ? parsed.s : {},
+        customPrices: parsed.p && typeof parsed.p === "object" ? parsed.p : {},
+        taxRate: typeof parsed.t === "number" ? parsed.t : 0.14975
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function syncUrlHash() {
+    try {
+      const encoded = encodeSharePayload(state);
+      if (!encoded) return;
+      const nextHash = `#s=${encoded}`;
+      if (window.location.hash !== nextHash) {
+        history.replaceState(null, "", nextHash);
+      }
+    } catch {
+      // Ignore history errors
+    }
+  }
+
+  function updateSyncStatusUI(customMsg) {
+    const el = document.getElementById("syncStatus");
+    if (!el) return;
+    if (customMsg) {
+      el.textContent = customMsg;
+      return;
+    }
+    if (serverSyncAvailable) {
+      el.classList.add("live");
+      el.textContent = "● Auto-synced across all LAN devices + URL";
+    } else {
+      el.classList.remove("live");
+      el.textContent = "● Saved in URL & browser · Copy link to sync devices";
+    }
+  }
+
   function loadState() {
+    // 1. Check URL hash first (explicit shared/synced link takes priority on open)
+    const fromHash = decodeSharePayload(window.location.hash);
+    if (fromHash) {
+      return {
+        ...structuredClone(defaultState),
+        selections: { ...fromHash.selections },
+        customPrices: { ...fromHash.customPrices },
+        taxRate: fromHash.taxRate,
+        updatedAt: Date.now()
+      };
+    }
+
+    // 2. Otherwise fall back to localStorage
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredClone(defaultState);
@@ -30,12 +115,83 @@
     }
   }
 
-  function saveState() {
+  function pushStateToServer() {
+    if (!serverSyncAvailable) return;
+    clearTimeout(serverSyncTimer);
+    serverSyncTimer = setTimeout(() => {
+      const payload = {
+        selections: state.selections,
+        customPrices: state.customPrices,
+        taxRate: state.taxRate,
+        updatedAt: state.updatedAt || Date.now()
+      };
+      fetch("/api/state", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then((res) => {
+          if (res.ok) updateSyncStatusUI();
+        })
+        .catch(() => {
+          // Silently keep local + URL sync if offline
+        });
+    }, 120);
+  }
+
+  async function pullStateFromServer(initialLoad) {
+    try {
+      const res = await fetch("/api/state", { cache: "no-store" });
+      if (!res.ok) {
+        serverSyncAvailable = false;
+        updateSyncStatusUI();
+        return;
+      }
+      const remote = await res.json();
+      serverSyncAvailable = true;
+
+      const hasRemoteData =
+        remote && typeof remote === "object" && typeof remote.updatedAt === "number";
+      const openedWithHash = initialLoad && Boolean(decodeSharePayload(window.location.hash));
+
+      if (openedWithHash) {
+        // User explicitly opened a shared link — push it to LAN server so other devices match
+        pushStateToServer();
+      } else if (hasRemoteData && remote.updatedAt > (state.updatedAt || 0)) {
+        state.selections = remote.selections || {};
+        state.customPrices = remote.customPrices || {};
+        if (typeof remote.taxRate === "number") state.taxRate = remote.taxRate;
+        state.updatedAt = remote.updatedAt;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+        syncUrlHash();
+        const taxEl = document.getElementById("taxSelect");
+        if (taxEl) taxEl.value = String(state.taxRate);
+        renderAll();
+      } else if (!hasRemoteData) {
+        // Seed the LAN server with current state on first run
+        state.updatedAt = Date.now();
+        pushStateToServer();
+      }
+      updateSyncStatusUI();
+    } catch {
+      serverSyncAvailable = false;
+      updateSyncStatusUI();
+    }
+  }
+
+  function saveState(touchTimestamp = true) {
+    if (touchTimestamp) {
+      state.updatedAt = Date.now();
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Ignore storage errors
     }
+    syncUrlHash();
+    pushStateToServer();
   }
 
   let state = loadState();
@@ -687,12 +843,45 @@
   if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeMobileDrawer);
   if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeMobileDrawer);
 
+  const copySyncLinkBtn = document.getElementById("copySyncLinkBtn");
+  if (copySyncLinkBtn) {
+    copySyncLinkBtn.addEventListener("click", async () => {
+      syncUrlHash();
+      const shareUrl = window.location.href;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copySyncLinkBtn.textContent = "Copied Sync Link ✓";
+      } catch {
+        // Fallback for non-HTTPS LAN browsers where clipboard API is restricted
+        const ta = document.createElement("textarea");
+        ta.value = shareUrl;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        copySyncLinkBtn.textContent = "Copied Sync Link ✓";
+      }
+      setTimeout(() => {
+        copySyncLinkBtn.textContent = "Copy Sync Link for Other Devices";
+      }, 2200);
+    });
+  }
+
   document.getElementById("clearSelectionsBtn").addEventListener("click", () => {
     state.selections = {};
     state.customPrices = {};
-    saveState();
+    saveState(true);
     renderAll();
   });
 
   renderAll();
+  syncUrlHash();
+  pullStateFromServer(true);
+
+  // Re-sync from LAN server whenever returning to the tab on another device
+  window.addEventListener("focus", () => {
+    if (serverSyncAvailable) pullStateFromServer(false);
+  });
 })();

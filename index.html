@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=9" />
+    <link rel="stylesheet" href="styles.css?v=10" />
   </head>
   <body>
     <header class="site-header">
@@ -70,6 +70,13 @@
         <div id="summaryList" class="summary-list"></div>
         <div id="summaryTotals" class="summary-totals"></div>
 
+        <div class="sync-box">
+          <div id="syncStatus" class="sync-status">Checking cross-device sync…</div>
+          <button id="copySyncLinkBtn" class="sync-copy-btn" type="button">
+            Copy Sync Link for Other Devices
+          </button>
+        </div>
+
         <button id="clearSelectionsBtn" class="clear-btn" type="button">
           Reset all selections
         </button>
@@ -92,7 +99,7 @@
       </button>
     </div>
 
-    <script src="data/appliances.js?v=9"></script>
-    <script src="app.js?v=9"></script>
+    <script src="data/appliances.js?v=10"></script>
+    <script src="app.js?v=10"></script>
   </body>
 </html>
