@@ -344,6 +344,7 @@ window.APPLIANCE_CATALOG = [
       "Filter by format below to compare Counter-Depth French Door fridges across all 3 tiers, Split Twin Columns, or 100% Disappearing Panel-Ready units in Greater Montreal (QC).",
     subtypes: [
       { id: "all", label: "All Fridges" },
+      { id: "quad-door", label: "4-Door Quad-Door" },
       { id: "french-door", label: "Counter-Depth French Door" },
       { id: "split", label: "Split Twin / Columns" },
       { id: "panel-ready", label: "Disappearing Panel-Ready" }
@@ -361,8 +362,72 @@ window.APPLIANCE_CATALOG = [
       {
         tier: 1,
         tierLabel: "Tier 1 · Farmhouse Value",
-        tierSummary: "Under $4,000 CAD — compare Counter-Depth French Doors (White Glass or Dual-Compressor Stainless) and a 60″ White + Brass split twin pair.",
+        tierSummary: "$2,099 – $3,999 CAD — true 4-Door Quad-Doors (LG & Samsung White Glass), Counter-Depth French Doors, and a 60″ White + Brass split twin pair.",
         options: [
+          {
+            id: "lg-lf24c8200s",
+            subtype: "quad-door",
+            badge: "4-Door Quad · Your Link",
+            diffHighlight: "The exact LG 36″ Counter-Depth 4-Door Quad-Door you linked ($2,099 CAD) — 2 swinging fridge doors + 2 swinging freezer doors with clean dispenser-free front.",
+            brand: "LG",
+            model: "36″ Counter-Depth 4-Door Quad-Door Refrigerator",
+            sku: "LF24C8200S",
+            image: "images/lg-lf24c8200s.jpg",
+            priceCAD: 2099,
+            priceNote: "$2,099 CAD at JC Perreault · $2,140 at Corbeil (includes 6-yr QC legal warranty)",
+            styleType: "Counter-Depth 4-Door Quad · Clean PrintProof™ Stainless (No Exterior Dispenser)",
+            layout: "36″ Width · 2 Swinging Fridge Doors Top + 2 Swinging Freezer Doors Bottom (6 pull-out freezer trays)",
+            freshness: "Multi-Air Flow™ + DoorCooling+™ + Big Fresh Zone crispers",
+            flexDrawer: "Organized 6-drawer dual-side bottom freezer (no convertible fridge/freezer switch)",
+            waterIce: "Clean exterior (no through-the-door dispenser) · Internal ice tray / optional ice setup",
+            farmhouseFit:
+              "Flat, handle-less clean stainless doors with zero water-dispenser cutout frame neatly inside wood cabinetry.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers (MTL / Laval / Brossard), Tanguay, Canadian Appliance Source",
+            pros: [
+              "Lowest price across the entire fridge lineup ($2,099 CAD in Montreal)",
+              "True 4-door quad layout — French doors on BOTH fridge and freezer (zero deep freezer basket digging)",
+              "Clean front with zero exterior dispenser clutter + 23.8 cu. ft. capacity"
+            ],
+            cons: [
+              "No convertible FlexZone quadrant (both bottom doors stay freezer)",
+              "No built-in internal plumbed water dispenser",
+              "Stainless steel finish (not matte white/brass or panel-ready)"
+            ],
+            url: "https://www.canadianappliance.ca/product/LG_LF24C8200S_French_Door_Refrigerator_LG_LF24C8200S.html"
+          },
+          {
+            id: "samsung-rf23db960012aa",
+            subtype: "quad-door",
+            badge: "4-Door Quad · White Glass + FlexZone",
+            diffHighlight: "True 4-Door Quad-Door in White Glass ($3,299 CAD) — adds hidden Beverage Center™ pitcher, Dual Ice, AND a convertible bottom-right FlexZone™ door.",
+            brand: "Samsung Bespoke",
+            model: "36″ Counter-Depth 4-Door Flex Quad-Door — White Glass",
+            sku: "RF23DB960012AA",
+            image: "images/samsung-rf23db960012aa.jpg",
+            priceCAD: 3299,
+            priceNote: "Promo CAD ($3,299–$3,700 · White Glass panels included)",
+            styleType: "Counter-Depth 4-Door Quad · Clean White Glass (No Exterior Dispenser)",
+            layout: "36″ Width · 2 Swinging Fridge Doors Top + 2 Swinging Bottom Doors (Left Freezer / Right FlexZone)",
+            freshness: "Triple & Twin Cooling independent evaporators + Metal Cooling panel",
+            flexDrawer: "Bottom-right swinging door is a full FlexZone™ (switches between Freeze, Soft-Freeze, Meat/Fish, Fruit/Veg, or Beverage)",
+            waterIce: "Hidden Beverage Center™ (autofill pitcher + water dispenser inside door) + Dual Ice Maker",
+            farmhouseFit:
+              "Crisp white glass 4-door symmetry blends effortlessly into bright white shaker cabinets with zero front cutout.",
+            canadaAvailability:
+              "Corbeil Électroménagers (MTL / Laval / Brossard), Tanguay, Appliance Canada, Canadian Appliance Source",
+            pros: [
+              "True 4-door quad layout (French doors top & bottom) in clean White Glass",
+              "Bottom-right swinging door converts between freezer, soft-freeze, or extra fridge space",
+              "Hidden Beverage Center™ autofill water pitcher + dual ice (cubed & Ice Bites)"
+            ],
+            cons: [
+              "Glossy white glass leans modern-farmhouse rather than matte/wood",
+              "$1,200 more than the LG LF24C8200S",
+              "Counter-depth doors still project slightly past 24″ cabinets"
+            ],
+            url: "https://www.samsung.com/ca/"
+          },
           {
             id: "samsung-bespoke-rf23bb8600",
             subtype: "french-door",
@@ -499,6 +564,38 @@ window.APPLIANCE_CATALOG = [
             url: "https://ca.bertazzoni.com"
           },
           {
+            id: "fp-rf203qduvx1",
+            subtype: "quad-door",
+            badge: "4-Door Quad · Variable Temp Zone",
+            diffHighlight: "Mid-luxury 4-Door Quad-Door ($5,414 CAD) with Fisher & Paykel ActiveSmart™ freshness & bottom-right Variable Temperature Zone.",
+            brand: "Fisher & Paykel",
+            model: "Series 7 36″ Counter-Depth Quad-Door Refrigerator",
+            sku: "RF203QDUVX1",
+            image: "images/fp-rf203qduvx1.png",
+            priceCAD: 5414,
+            priceNote: "$5,414 CAD at JC Perreault & Corbeil (Brushed Stainless · Black Glass RF203QDUVB1 also available)",
+            styleType: "Counter-Depth 4-Door Quad · Brushed Stainless Steel + Slimline Door Water",
+            layout: "36″ Width · 2 Swinging Fridge Doors Top + 2 Swinging Bottom Doors (Left Freezer / Right Variable Temp)",
+            freshness: "ActiveSmart™ Foodcare (adapts airflow, temp & humidity to daily use)",
+            flexDrawer: "Bottom-right swinging door is a Variable Temperature Zone (Fridge, Chill, Soft-Freeze, or Freezer)",
+            waterIce: "Slimline external filtered water dispenser + internal automatic ice maker",
+            farmhouseFit:
+              "Clean architectural brushed stainless with slim vertical handles pairs smoothly with Bertazzoni or stainless pro ranges.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers (MTL / Laval / Brossard), Tanguay",
+            pros: [
+              "True 4-door quad layout with bottom-right Variable Temperature Zone",
+              "Refined Fisher & Paykel fit-and-finish, quiet operation & ActiveSmart™ freshness",
+              "Stocked across Greater Montreal at JC Perreault & Corbeil"
+            ],
+            cons: [
+              "Has a visible slimline water dispenser on the upper-right door",
+              "19.0 cu. ft. capacity is more compact than LG (23.8) or Café (27.4)",
+              "Stainless steel finish (not matte white/brass or wood panel-ready)"
+            ],
+            url: "https://www.fisherpaykel.com/ca/"
+          },
+          {
             id: "cafe-cwe23sp4mw2",
             subtype: "french-door",
             badge: "Counter-Depth · Matte White + Brass",
@@ -598,9 +695,41 @@ window.APPLIANCE_CATALOG = [
       },
       {
         tier: 3,
-        tierLabel: "Tier 3 · Luxury Built-In & Disappearing",
-        tierSummary: "$12,999 – $20,219 CAD — flagship Sub-Zero Counter-Depth French Door, 100% disappearing 36″ panel-ready units, or 48″ separate columns.",
+        tierLabel: "Tier 3 · Luxury Built-In, Quad-Door & Disappearing",
+        tierSummary: "$7,999 – $20,219 CAD — flagship Café 4-Door Quad-Door, Sub-Zero Counter-Depth French Door, 100% disappearing 36″ panel-ready units, or 48″ separate columns.",
         options: [
+          {
+            id: "cafe-cqe28dm5ns5",
+            subtype: "quad-door",
+            badge: "4-Door Quad · Convertible Zone + LED Wall",
+            diffHighlight: "Luxury 4-Door Quad-Door ($7,999 CAD) — 27.4 cu. ft., full backlit LED interior wall, Dual-Dispense AutoFill & convertible bottom-right quadrant.",
+            brand: "Café",
+            model: "36″ 4-Door Quad-Door Refrigerator — Platinum Glass",
+            sku: "CQE28DM5NS5",
+            image: "images/cafe-cqe28dm5ns5.jpg",
+            priceCAD: 7999,
+            priceNote: "$7,500–$8,050 CAD at RONA & Canadian Appliance Source (Standard-depth 27.4 cu. ft. high capacity)",
+            styleType: "4-Door Quad · Seamless Platinum Glass with Recessed Handles",
+            layout: "36″ Width · 2 Swinging Fridge Doors Top + 2 Swinging Bottom Doors (Convertible Right Quadrant)",
+            freshness: "Triple Evaporator cooling system + humidity-controlled crispers",
+            flexDrawer: "Bottom-right swinging door converts between Freezer, Soft-Freeze, Wine, or Extra Fridge",
+            waterIce: "Hands-free AutoFill water dispenser + Dual-Dispense AutoFill Pitcher + internal ice",
+            farmhouseFit:
+              "Soft reflective Platinum Glass with crisp backlit LED interior wall looks upscale alongside light quartz/quartzite.",
+            canadaAvailability:
+              "RONA (Greater MTL), Canadian Appliance Source (MTL / Laval), Corbeil, JC Perreault",
+            pros: [
+              "True 4-door quad layout with convertible bottom-right compartment (Freezer / Wine / Fridge)",
+              "Triple evaporators + stunning full-backwall LED lighting + hands-free AutoFill water",
+              "Massive 27.4 cu. ft. capacity (largest quad-door in lineup)"
+            ],
+            cons: [
+              "Standard depth (deeper than true 24″ counter-depth — check aisle clearance)",
+              "Visible exterior water dispenser on upper-left door",
+              "Platinum Glass finish (not offered in Matte White + Brass quad-door)"
+            ],
+            url: "https://www.cafeappliances.ca"
+          },
           {
             id: "bosch-benchmark-b36it100np",
             subtype: "panel-ready",
