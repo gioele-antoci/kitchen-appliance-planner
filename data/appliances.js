@@ -338,10 +338,16 @@ window.APPLIANCE_CATALOG = [
   {
     id: "refrigerator",
     name: "Refrigerator",
-    subtitle: "Farmhouse Counter-Depth, Split Twin Columns & Disappearing Panel-Ready",
+    subtitle: "Counter-Depth French Door, Split Twin Columns & Disappearing Panel-Ready",
     status: "ready",
     description:
-      "Compare every Greater Montreal (QC) option we researched across 3 budget tiers—from farmhouse white/brass and split twin pairs to 100% disappearing panel-ready units.",
+      "Filter by format below to compare Counter-Depth French Door fridges across all 3 tiers, Split Twin Columns, or 100% Disappearing Panel-Ready units in Greater Montreal (QC).",
+    subtypes: [
+      { id: "all", label: "All Fridges" },
+      { id: "french-door", label: "Counter-Depth French Door" },
+      { id: "split", label: "Split Twin / Columns" },
+      { id: "panel-ready", label: "Disappearing Panel-Ready" }
+    ],
     comparisonRows: [
       { key: "styleType", label: "Style & Front Finish" },
       { key: "layout", label: "Width & Door Layout" },
@@ -355,12 +361,13 @@ window.APPLIANCE_CATALOG = [
       {
         tier: 1,
         tierLabel: "Tier 1 · Farmhouse Value",
-        tierSummary: "Under $4,000 CAD — compare clean white glass, a 60″ white+brass split pair, or dual-compressor stainless.",
+        tierSummary: "Under $4,000 CAD — compare Counter-Depth French Doors (White Glass or Dual-Compressor Stainless) and a 60″ White + Brass split twin pair.",
         options: [
           {
             id: "samsung-bespoke-rf23bb8600",
-            badge: "Lowest Cost White Glass",
-            diffHighlight: "Lowest price ($2,699) · Clean white glass front + hidden Beverage Center pitcher & convertible FlexZone.",
+            subtype: "french-door",
+            badge: "Counter-Depth · White Glass",
+            diffHighlight: "Lowest price ($2,699) · Clean white glass Counter-Depth French Door + hidden Beverage Center pitcher & convertible FlexZone.",
             brand: "Samsung Bespoke",
             model: "36″ Counter-Depth 4-Door Flex — White Glass",
             sku: "RF23BB8600",
@@ -390,6 +397,7 @@ window.APPLIANCE_CATALOG = [
           },
           {
             id: "forno-maderno-60",
+            subtype: "split",
             badge: "Split 60″ White + Brass",
             diffHighlight: "ONLY split 60″ all-fridge/all-freezer twin pair in White + Antique Brass (Montreal brand) — trade-off: no plumbed water/ice.",
             brand: "Forno",
@@ -421,7 +429,8 @@ window.APPLIANCE_CATALOG = [
           },
           {
             id: "bosch-800-b36cl80ens",
-            badge: "Dual Compressors < $4k",
+            subtype: "french-door",
+            badge: "Counter-Depth · Dual Compressors",
             diffHighlight: "Best food preservation under $4k · True Dual Compressors & Evaporators + internal water/ice + Refreshment drawer (stainless).",
             brand: "Bosch 800 Series",
             model: "36″ Counter-Depth 4-Door French Door Refrigerator",
@@ -455,12 +464,45 @@ window.APPLIANCE_CATALOG = [
       {
         tier: 2,
         tierLabel: "Tier 2 · Statement & Entry Panel-Ready",
-        tierSummary: "$6,799 – $8,219 CAD — choose iconic Matte White + Brass, massive 64″ split stainless columns, or entry 36″ disappearing panel-ready.",
+        tierSummary: "$4,420 – $8,219 CAD — Counter-Depth French Doors (Bertazzoni Heritage/Pro or Café Matte White + Brass), 64″ split columns, or entry 36″ panel-ready.",
         options: [
           {
+            id: "bertazzoni-ref36fdfixnv",
+            subtype: "french-door",
+            badge: "Counter-Depth · Matches Bertazzoni",
+            diffHighlight: "22.5 cu. ft. Italian 4-Door Counter-Depth French Door ($4,420 CAD at Corbeil) with customizable Heritage, Master, or Pro handle kits.",
+            brand: "Bertazzoni",
+            model: "36″ Counter-Depth 4-Door French Door Refrigerator",
+            sku: "REF36FDFIXNV",
+            image: "images/bertazzoni-ref36fdfixnv.jpg",
+            priceCAD: 4420,
+            priceNote: "$4,420 CAD promo at Corbeil ($4,840 reg · Master / Heritage / Pro handle kit sold separately)",
+            styleType: "Counter-Depth · Pro Stainless + Heritage/Master/Pro Handles",
+            layout: "36″ Width · French Door Upper + 2 Independent Bottom Freezer Drawers",
+            freshness: "Dual Air-Cooling System (independent fridge & freezer cooling, no odor transfer)",
+            flexDrawer: "Full-width internal Fresco temperature-controlled drawer + twin freezer drawers",
+            waterIce: "Internal filtered water dispenser + internal automatic ice maker",
+            farmhouseFit:
+              "Pairs directly with the Bertazzoni 36″ Induction Range or Rangetop—especially with sculpted Heritage handles.",
+            canadaAvailability:
+              "Corbeil Électroménagers (MTL / Laval / Brossard), JC Perreault",
+            pros: [
+              "Exact brand & handle match for the Bertazzoni 36″ Stainless Induction Range",
+              "Huge 22.5 cu. ft. capacity with two separate freezer drawers & internal water/ice",
+              "Strong value at $4,420 CAD promo in Quebec"
+            ],
+            cons: [
+              "Handle kit (Heritage, Master, or Professional) purchased separately",
+              "Stainless steel finish (not matte white or wood panel-ready)",
+              "Counter-depth doors still sit slightly proud of 24″ cabinets"
+            ],
+            url: "https://ca.bertazzoni.com"
+          },
+          {
             id: "cafe-cwe23sp4mw2",
-            badge: "Iconic Farmhouse Look",
-            diffHighlight: "Matte White + Brushed Brass pro handles with internal water & ice — zero wood panels needed.",
+            subtype: "french-door",
+            badge: "Counter-Depth · Matte White + Brass",
+            diffHighlight: "Iconic Matte White + Brushed Brass Counter-Depth French Door with internal water & ice — zero wood panels needed.",
             brand: "Café",
             model: "36″ Counter-Depth French Door — Matte White + Brushed Brass",
             sku: "CWE23SP4MW2",
@@ -490,7 +532,8 @@ window.APPLIANCE_CATALOG = [
           },
           {
             id: "frigidaire-pro-64-pair",
-            badge: "64″ Split Twin Pair + Water/Ice",
+            subtype: "split",
+            badge: "Split 64″ Pair + Water/Ice",
             diffHighlight: "Massive 37.6 cu. ft. split All-Fridge + All-Freezer with internal water & ice (adds plumbed water/ice that Forno lacks).",
             brand: "Frigidaire Professional",
             model: "64″ Split All-Fridge + All-Freezer Twin Columns",
@@ -521,6 +564,7 @@ window.APPLIANCE_CATALOG = [
           },
           {
             id: "elica-er36srb19ipr",
+            subtype: "panel-ready",
             badge: "Entry Disappearing 36″",
             diffHighlight: "Lowest-cost 100% disappearing 36″ panel-ready fridge in Quebec WITH internal water dispenser & ice maker.",
             brand: "Elica",
@@ -554,12 +598,13 @@ window.APPLIANCE_CATALOG = [
       },
       {
         tier: 3,
-        tierLabel: "Tier 3 · Luxury Disappearing Panel-Ready",
-        tierSummary: "$12,999 – $20,219 CAD — all 100% flush behind your farmhouse shaker doors; choose between 36″ French Door, Sub-Zero freshness, 4-Door Flex, or 48″ Separate Columns.",
+        tierLabel: "Tier 3 · Luxury Built-In & Disappearing",
+        tierSummary: "$12,999 – $20,219 CAD — flagship Sub-Zero Counter-Depth French Door, 100% disappearing 36″ panel-ready units, or 48″ separate columns.",
         options: [
           {
             id: "bosch-benchmark-b36it100np",
-            badge: "36″ Flush French Door",
+            subtype: "panel-ready",
+            badge: "Panel-Ready · 36″ Flush French Door",
             diffHighlight: "Most accessible luxury-tier 36″ disappearing French Door ($12,999) with stainless back wall & internal water/ice.",
             brand: "Bosch Benchmark",
             model: "36″ Built-In Panel-Ready French Door Refrigerator",
@@ -577,7 +622,7 @@ window.APPLIANCE_CATALOG = [
             canadaAvailability:
               "Corbeil Électroménagers (MTL / Laval / Brossard), JC Perreault, Germain Larivière, Tanguay",
             pros: [
-              "$5k–$7k less than Sub-Zero/Thermador for true luxury flush integration",
+              "$5k–$7k less than Sub-Zero Designer/Thermador for true luxury flush integration",
               "Stainless steel back wall & 20.1 cu. ft. interior",
               "Strong Greater Montreal service & parts network"
             ],
@@ -589,9 +634,42 @@ window.APPLIANCE_CATALOG = [
             url: "https://www.bosch-home.ca"
           },
           {
+            id: "subzero-cl3650ufdid",
+            subtype: "french-door",
+            badge: "Counter-Depth · Sub-Zero Classic",
+            diffHighlight: "Flagship 36″ Built-In Counter-Depth French Door in Stainless Steel (~$14,400 CAD) — Dual Compressors, NASA air purification & iconic louvered grille.",
+            brand: "Sub-Zero",
+            model: "Classic 36″ Stainless Steel French Door Refrigerator",
+            sku: "CL3650UFDID/S",
+            image: "images/subzero-cl3650ufdid.png",
+            priceCAD: 14400,
+            priceNote: "Est. CAD ($13,350–$14,400+ dealer quote at JC Perreault · No custom wood panels needed)",
+            styleType: "Built-In Counter-Depth · Iconic Stainless Steel + Louvered Top Grille",
+            layout: "36″ Width · French Door Upper + Bottom Freezer Drawer (24″ Built-In Depth)",
+            freshness: "Split Dual Compressors & Evaporators + NASA Ethylene Air Purification",
+            flexDrawer: "Magnetically sealed high-humidity crisper & deli drawers",
+            waterIce: "Internal filtered water dispenser + internal automatic ice maker",
+            farmhouseFit:
+              "Timeless country-estate pro stainless centerpiece—pairs naturally with a 36″ Bertazzoni stainless range & no custom panel cost.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Germain Larivière (Laval / Brossard DIX30), Almar Appliance (Decarie, MTL)",
+            pros: [
+              "Saves ~$3,500+ plus wood panel costs vs Sub-Zero Designer panel-ready",
+              "Gold-standard Dual Compressors + NASA air scrubber + 20-yr built lifespan",
+              "True built-in 24″ depth with iconic stainless louvered grille & French doors"
+            ],
+            cons: [
+              "Visible stainless steel (doesn't disappear behind cabinetry)",
+              "Dealer-quote MAP pricing in Montreal",
+              "No convertible soft-freeze/beverage middle drawer"
+            ],
+            url: "https://www.subzero-wolf.com/sub-zero/full-size-refrigeration/builtin-refrigerators"
+          },
+          {
             id: "subzero-det3650ciid",
-            badge: "Best Freshness · Fewest Seams",
-            diffHighlight: "Gold-standard Dual Compressors + NASA ethylene air purification + single tall upper panel (armoire look).",
+            subtype: "panel-ready",
+            badge: "Panel-Ready · Fewest Seams",
+            diffHighlight: "Disappearing Dual Compressors + NASA ethylene air purification + single tall upper panel (cleanest armoire look).",
             brand: "Sub-Zero",
             model: "36″ Designer Series Over-and-Under (Panel-Ready)",
             sku: "DET3650CIID",
@@ -621,7 +699,8 @@ window.APPLIANCE_CATALOG = [
           },
           {
             id: "thermador-t36it100np",
-            badge: "36″ 4-Door + ThermaFlex™",
+            subtype: "panel-ready",
+            badge: "Panel-Ready · 4-Door ThermaFlex™",
             diffHighlight: "Dedicated ThermaFlex™ middle drawer (switches 0°F freezer to 39°F pastry) + Dual Compressors + Diamond Ice.",
             brand: "Thermador",
             model: "Freedom® 36″ Panel-Ready 4-Door French Door",
@@ -652,7 +731,8 @@ window.APPLIANCE_CATALOG = [
           },
           {
             id: "fp-columns-48",
-            badge: "48″ Disappearing Columns",
+            subtype: "split",
+            badge: "Split 48″ Disappearing Columns",
             diffHighlight: "True 48″ disappearing SEPARATE columns (30″ + 18″) with Variable Temp Zones in BOTH columns & full stainless interiors.",
             brand: "Fisher & Paykel",
             model: "30″ Fridge Column + 18″ Freezer Column (48″ Pair)",
