@@ -314,6 +314,59 @@ a:hover {
   max-width: 72ch;
 }
 
+/* Subtype Segmented Filter (Cooktops & Rangetops vs. 36" Ranges) */
+.subtype-filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 5px;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+  align-self: flex-start;
+}
+
+.subtype-filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-height: 42px;
+}
+
+.subtype-filter-btn:hover {
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
+.subtype-filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.subtype-filter-btn .filter-count {
+  opacity: 0.78;
+  font-weight: 500;
+}
+
+.summary-range-note {
+  font-size: 11.5px;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
 /* Tier Filter Bar & Tier Groups */
 .tier-filter-bar {
   display: flex;
@@ -1098,6 +1151,22 @@ a:hover {
   .tiers-grid.single-col-cap {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  .subtype-filter-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    padding: 5px;
+    gap: 5px;
+  }
+
+  .subtype-filter-btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 15px;
+    text-align: center;
+    padding: 10px 12px;
   }
 
   .tier-filter-bar {

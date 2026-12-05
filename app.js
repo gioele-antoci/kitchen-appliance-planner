@@ -4,6 +4,7 @@
 
   const defaultState = {
     activeCategoryId: catalog[0]?.id || "cooking",
+    activeSubtypeFilter: "all", // "all" | "cooktop" | "range" (when category defines subtypes)
     activeTierFilter: "all", // "all" | 1 | 2 | 3
     selections: {
       cooking: "gaggenau-ci292602m",
@@ -133,6 +134,7 @@
     listEl.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeCategoryId = btn.dataset.catId;
+        state.activeSubtypeFilter = "all";
         state.activeTierFilter = "all";
         saveState();
         renderAll();
@@ -163,10 +165,51 @@
         </section>
       `;
     } else {
+      // Optional Subtype filter (e.g. Cooktops & Rangetops vs. 36" Induction Ranges)
+      const hasSubtypes = Array.isArray(cat.subtypes) && cat.subtypes.length > 0;
+      const activeSubtype = hasSubtypes ? state.activeSubtypeFilter || "all" : "all";
+
+      const subtypeBarHtml = hasSubtypes
+        ? `
+          <div class="subtype-filter-bar" role="tablist" aria-label="Filter by appliance format">
+            ${cat.subtypes
+              .map((st) => {
+                const count =
+                  st.id === "all"
+                    ? allOptions.length
+                    : allOptions.filter((o) => o.subtype === st.id).length;
+                const isAct = activeSubtype === st.id;
+                return `<button type="button" class="subtype-filter-btn ${
+                  isAct ? "active" : ""
+                }" data-subtype-filter="${escapeHtml(st.id)}">${escapeHtml(
+                  st.label
+                )} <span class="filter-count">(${count})</span></button>`;
+              })
+              .join("")}
+          </div>
+        `
+        : "";
+
+      // Filter tier groups by active subtype first
+      const subtypeFilteredTiers = cat.tiers
+        .map((tg) => ({
+          ...tg,
+          options:
+            activeSubtype === "all"
+              ? tg.options
+              : (tg.options || []).filter((o) => o.subtype === activeSubtype)
+        }))
+        .filter((tg) => tg.options.length > 0);
+
+      const subtypeOptionCount = subtypeFilteredTiers.reduce(
+        (sum, tg) => sum + tg.options.length,
+        0
+      );
+
       // Tier filter tabs
       const filterButtons = [
-        { val: "all", label: `All Tiers (${allOptions.length})` },
-        ...cat.tiers.map((tg) => ({
+        { val: "all", label: `All Tiers (${subtypeOptionCount})` },
+        ...subtypeFilteredTiers.map((tg) => ({
           val: String(tg.tier),
           label: `Tier ${tg.tier} (${tg.options.length})`
         }))
@@ -181,8 +224,10 @@
 
       const visibleTiers =
         state.activeTierFilter === "all"
-          ? cat.tiers
-          : cat.tiers.filter((tg) => String(tg.tier) === String(state.activeTierFilter));
+          ? subtypeFilteredTiers
+          : subtypeFilteredTiers.filter(
+              (tg) => String(tg.tier) === String(state.activeTierFilter)
+            );
 
       const tierSectionsHtml = visibleTiers
         .map((tg) => {
@@ -363,6 +408,8 @@
           : `Comparing ${compOptions.length} option${compOptions.length === 1 ? "" : "s"} inside Tier ${state.activeTierFilter}`;
 
       bodyHtml = `
+        ${subtypeBarHtml}
+
         <div class="tier-filter-bar" role="tablist" aria-label="Filter by price tier">
           ${filterButtons}
         </div>
@@ -404,6 +451,15 @@
       </section>
       ${bodyHtml}
     `;
+
+    mainEl.querySelectorAll(".subtype-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeSubtypeFilter = btn.dataset.subtypeFilter;
+        state.activeTierFilter = "all";
+        saveState();
+        renderMain();
+      });
+    });
 
     mainEl.querySelectorAll(".tier-filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -473,6 +529,11 @@
                   : "Pending research"
               }
             </div>
+            ${
+              selected && selected.subtype === "range"
+                ? `<div class="summary-range-note">Includes 36″ oven · Wall Oven optional</div>`
+                : ""
+            }
             ${
               selected
                 ? `

@@ -4,17 +4,22 @@
 window.APPLIANCE_CATALOG = [
   {
     id: "cooking",
-    name: "Cooking Surface",
-    subtitle: "36″ Induction Cooktop & Rangetop · No Range Side Cracks",
+    name: "Cooking",
+    subtitle: "36″ Induction · Cooktops / Rangetops vs. Full 36″ Ranges",
     status: "ready",
     description:
-      "Curated for a bright farmhouse kitchen with light quartz or quartzite countertops. Every option eliminates the vertical floor-level side cracks of a freestanding range.",
+      "Use the filter below to compare zero-crack drop-in Cooktops & Rangetops against all-in-one 36″ Induction Ranges (physical metal knobs, Dual Convection & Air Fry) for Greater Montreal (QC).",
+    subtypes: [
+      { id: "all", label: "All Cooking" },
+      { id: "cooktop", label: "Cooktops & Rangetops" },
+      { id: "range", label: "36″ Induction Ranges" }
+    ],
     comparisonRows: [
-      { key: "installType", label: "Installation Type" },
+      { key: "installType", label: "Format & Installation" },
       { key: "crackProfile", label: "Side Cracks / Seam" },
-      { key: "controls", label: "Controls" },
-      { key: "surface", label: "Glass / Surface Finish" },
-      { key: "zones", label: "Zones & Power" },
+      { key: "controls", label: "Controls (Knobs vs. Touch)" },
+      { key: "surface", label: "Finish & Induction Top" },
+      { key: "zones", label: "Zones, Oven & Features" },
       { key: "lightStoneFit", label: "Look on Light Quartz/Quartzite" },
       { key: "canadaAvailability", label: "Greater Montreal Dealers (QC)" }
     ],
@@ -22,23 +27,24 @@ window.APPLIANCE_CATALOG = [
       {
         tier: 1,
         tierLabel: "Tier 1 · Essential",
-        tierSummary: "Drop-in matte glass induction — continuous stone on all four sides.",
+        tierSummary: "High-value 36″ matte glass drop-in cooktop ($1,699) or White + Antique Brass French-Door 36″ induction range ($3,299).",
         options: [
           {
             id: "samsung-cc70f36s2daa",
-            badge: "Best Value Matte",
-            diffHighlight: "Lowest-cost 36″ matte glass drop-in; continuous stone surround with zero floor gaps.",
+            subtype: "cooktop",
+            badge: "Cooktop · Best Value Matte",
+            diffHighlight: "Lowest-cost 36″ matte glass drop-in; continuous stone surround with zero floor gaps (requires separate wall oven).",
             brand: "Samsung",
             model: "36″ Anti-Scratch Matte Glass Induction Cooktop",
             sku: "CC70F36S2DAA",
             image: "images/samsung-cc70f36s2daa.jpg",
             priceCAD: 1699,
-            priceNote: "Est. CAD MSRP (~$1,299 for 30″ variant)",
-            installType: "Drop-In (Continuous stone all around)",
+            priceNote: "Est. CAD MSRP (~$1,299 for 30″ variant · Cooktop only)",
+            installType: "Drop-In Cooktop (Continuous stone all around · Needs Wall Oven)",
             crackProfile: "Zero floor cracks · Thin 3–4 mm glass lip over stone",
             controls: "Digital Touch Sliders (15 levels + Boost) · SmartThings Wi-Fi",
             surface: "Anti-Scratch Matte Black Glass (low glare, hides smudges)",
-            zones: "5 elements · Sync Burners · 4.3 kW Power Boost",
+            zones: "5 elements · Sync Burners · 4.3 kW Power Boost (No oven)",
             lightStoneFit:
               "Soft matte glass avoids the harsh mirror glare of standard glossy cooktops on bright stone.",
             canadaAvailability:
@@ -51,32 +57,65 @@ window.APPLIANCE_CATALOG = [
             cons: [
               "Touch controls only (no physical knobs)",
               "Sits slightly proud of the stone (not flush-mounted)",
-              "36″ SKU can be harder to catch in stock than the 30″"
+              "Requires separate wall oven(s)"
             ],
             url: "https://www.samsung.com/us/home-appliances/cooktops/induction/36-inch-induction-cooktop-with-5-burners-and-anti-scratch-glass-cc70f36s2daa/"
+          },
+          {
+            id: "forno-torino-36-wht",
+            subtype: "range",
+            badge: "36″ Range · White + Brass · French Door",
+            diffHighlight: "Unbeatable value 36″ White + Antique Brass French-Door Induction Range ($3,299 CAD) with physical brass knobs, Air Fry & 5.36 cu. ft. oven!",
+            brand: "Forno",
+            model: "Torino 36″ French-Door Induction Range (White + Antique Brass)",
+            sku: "FFSIN0950-36WHT",
+            image: "images/forno-torino-36-wht.jpg",
+            priceCAD: 3299,
+            priceNote: "Sale CAD at Home Depot CA & Home Outlet Direct ($5,099 reg · Includes 36″ oven)",
+            installType: "Freestanding 36″ Range (Cooktop + 5.36 cu. ft. French-Door Oven)",
+            crackProfile: "Freestanding range side gaps (can add stove-gap trim strips)",
+            controls: "7 Physical Antique Brass Knobs + Digital Clock/Timer",
+            surface: "Matte/Smudge-Resistant White + Antique Brass Trim · 5-Zone Induction",
+            zones: "5 induction zones (10,900W) · 5.36 cu. ft. True Convection + Air Fry + Sous Vide",
+            lightStoneFit:
+              "Pure modern-farmhouse dream on light quartz/quartzite—white enamel, antique brass knobs, and twin French doors.",
+            canadaAvailability:
+              "Home Depot Canada (MTL / Laval / Brossard), Home Outlet Direct Canada, Best Buy CA (Forno HQ in Montreal)",
+            pros: [
+              "Replaces BOTH cooktop and wall oven for $3,299 CAD",
+              "White + Antique Brass, French Doors, physical knobs, AND built-in Air Fry",
+              "Montreal-headquartered brand; matches Forno White+Brass split fridge"
+            ],
+            cons: [
+              "Freestanding range has vertical side gaps beside cabinetry",
+              "No pyrolytic self-clean cycle",
+              "Entry-tier brand compared to Italian Bertazzoni or Fisher & Paykel"
+            ],
+            url: "https://forno.ca"
           }
         ]
       },
       {
         tier: 2,
-        tierLabel: "Tier 2 · Mid-Luxury",
-        tierSummary: "Pro-style physical front knobs with pot-and-pan drawers underneath.",
+        tierLabel: "Tier 2 · Mid-Luxury Pro Farmhouse",
+        tierSummary: "$6,399 – $8,729 CAD — compare the Bertazzoni 36″ Induction Rangetop (no floor gaps) against the full 36″ Bertazzoni Master Induction Range.",
         options: [
           {
             id: "bertazzoni-prof365irtxt",
-            badge: "Classic Farmhouse Knobs",
-            diffHighlight: "Real heavy metal front knobs for classic stove presence without floor-level side cracks.",
+            subtype: "cooktop",
+            badge: "Rangetop · Classic Metal Knobs",
+            diffHighlight: "Real heavy metal front knobs without floor-level side cracks; pot-and-pan drawers fit right underneath.",
             brand: "Bertazzoni",
             model: "36″ Professional Series Induction Rangetop",
             sku: "PROF365IRTXT / PRO36RT5ICAT",
             image: "images/bertazzoni-prof365irtxt.jpg",
             priceCAD: 6399,
-            priceNote: "Stainless ($6,399 CAD) · Carbonio Matte (~$8,499 CAD)",
-            installType: "Built-In Rangetop (Front cutout, pot drawers below)",
+            priceNote: "Stainless ($6,399 CAD) · Carbonio Matte (~$8,499 CAD · Rangetop only)",
+            installType: "Built-In Rangetop (Front cutout, pot drawers below · Needs Wall Oven)",
             crackProfile: "Zero floor cracks · Neat silicone-sealed side seam on stone",
             controls: "Heavy Front-Mounted Metal Knobs + Digital Surface Readout",
             surface: "Ceramic Glass Top with Stainless or Matte Carbonio Fascia",
-            zones: "5 induction zones · Right-side Bridge · 3.7 kW Boost",
+            zones: "5 induction zones · Right-side Bridge · 3.7 kW Boost (No oven)",
             lightStoneFit:
               "Substantial Italian pro-style knobs anchor a farmhouse kitchen against creamy quartzite and a custom wood hood.",
             canadaAvailability:
@@ -92,17 +131,50 @@ window.APPLIANCE_CATALOG = [
               "Requires separate wall oven(s)"
             ],
             url: "https://ca.bertazzoni.com/more/rangetops-cooktops/pro36rt5icat"
+          },
+          {
+            id: "bertazzoni-mas365inmxv",
+            subtype: "range",
+            badge: "36″ Range · Analog Gauge · Your Pick",
+            diffHighlight: "The 36″ Stainless Bertazzoni Range you linked ($8,729 CAD) — iconic analog temp gauge, heavy metal knobs & massive 5.9 cu. ft. dual-convection oven.",
+            brand: "Bertazzoni",
+            model: "Master Series 36″ Stainless Steel Induction Range",
+            sku: "MAS365INMXV",
+            image: "images/bertazzoni-mas365inmxv.jpg",
+            priceCAD: 8729,
+            priceNote: "$8,729 CAD at JC Perreault & Corbeil · All-in-one (replaces separate wall oven)",
+            installType: "Freestanding 36″ All-in-One Range (Cooktop + 5.9 cu. ft. Oven)",
+            crackProfile: "Freestanding range side gaps (can add stainless gap trim strips)",
+            controls: "Heavy Physical Metal Knobs + Signature Round Analog Temp Gauge",
+            surface: "Pro Stainless Steel Body + 5-Zone Ceramic Glass Induction Top",
+            zones: "5 induction zones (Bridge + Boost) · 5.9 cu. ft. Dual-Convection Oven",
+            lightStoneFit:
+              "Classic Italian country-pro centerpiece with analog gauge & heavy knobs—looks timeless against light quartzite.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers (MTL / Laval / Brossard)",
+            pros: [
+              "Replaces BOTH cooktop and wall oven for $8,729 CAD (saves $4k–$10k vs separates)",
+              "Iconic farmhouse/heritage analog temp gauge + real metal knobs",
+              "Huge 5.9 cu. ft. dual-convection oven fits big holiday roasts & sheet pans"
+            ],
+            cons: [
+              "Freestanding range has vertical side cracks beside cabinets/counters",
+              "Master Series lacks self-clean & Air Fry (see Tier 3 Pro PRO365ICFEPXT for those)",
+              "No built-in microwave/speed oven (pair with an island/pantry drawer)"
+            ],
+            url: "https://ca.bertazzoni.com"
           }
         ]
       },
       {
         tier: 3,
-        tierLabel: "Tier 3 · Architectural & Full 36″ Range",
-        tierSummary: "$7,699 – $11,249 CAD — compare zero-crack flush cooktops (Gaggenau / Miele) against an all-in-one 36″ Bertazzoni Induction Range (replaces separate wall oven).",
+        tierLabel: "Tier 3 · Architectural & Luxury Ranges",
+        tierSummary: "$7,699 – $14,849 CAD — zero-crack flush cooktops (Gaggenau / Miele) or flagship 36″ luxury induction ranges (Fisher & Paykel, Fulgor Milano, Bertazzoni Pro).",
         options: [
           {
             id: "gaggenau-ci292602m",
-            badge: "Matte + Magnetic Dial",
+            subtype: "cooktop",
+            badge: "Cooktop · Matte + Magnetic Dial",
             diffHighlight: "Non-reflective matte black glass + removable magnetic Twist-Pad dial; true zero-crack flush mount (~$3.5k less than Miele).",
             brand: "Gaggenau",
             model: "200 Series 36″ Matte Black Flex Induction Cooktop",
@@ -110,7 +182,7 @@ window.APPLIANCE_CATALOG = [
             image: "images/gaggenau-ci292602m.webp",
             priceCAD: 7699,
             priceNote: "Approx. CAD (Montreal luxury dealer quote · Cooktop only)",
-            installType: "True Flush-Mount (Milled level into stone)",
+            installType: "True Flush-Mount Cooktop (Milled level into stone · Needs Wall Oven)",
             crackProfile: "Zero cracks · 100% level with stone + hairline silicone seal",
             controls: "Removable Magnetic Twist-Pad Knob (tactile dial, wipes flat)",
             surface: "Non-Reflective Architectural Matte Black Glass",
@@ -132,39 +204,9 @@ window.APPLIANCE_CATALOG = [
             url: "https://www.gaggenau.com/us/products/list/CI292602M"
           },
           {
-            id: "bertazzoni-mas365inmxv",
-            badge: "All-in-One 36″ Range · Analog Gauge",
-            diffHighlight: "ALL-IN-ONE 36″ Induction Cooktop + 5.9 cu. ft. Dual-Convection Oven ($8,729 CAD) — replaces separate wall oven! Trade-off: freestanding range has side gaps.",
-            brand: "Bertazzoni",
-            model: "Master Series 36″ Stainless Steel Induction Range (Cooktop + Oven)",
-            sku: "MAS365INMXV",
-            image: "images/bertazzoni-mas365inmxv.jpg",
-            priceCAD: 8729,
-            priceNote: "$8,729 CAD at JC Perreault / Corbeil · Pro Air-Fry + Griddle variant (PRO365ICFEPXT): $14,849 CAD",
-            installType: "Freestanding 36″ All-in-One Range (Cooktop + 5.9 cu. ft. Oven)",
-            crackProfile: "Has vertical side gaps beside cabinets (can add stainless stove-gap trim strips)",
-            controls: "Heavy Physical Metal Knobs + Signature Round Analog Temperature Gauge",
-            surface: "Ceramic Glass 5-Zone Induction Top + Pro Stainless Steel Body",
-            zones: "5 induction zones (Bridge + Boost) + 5.9 cu. ft. Dual-Convection Oven",
-            lightStoneFit:
-              "Classic Italian country-pro centerpiece with analog gauge & heavy knobs—anchors a light quartz/quartzite kitchen under a wood mantel hood.",
-            canadaAvailability:
-              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers (MTL / Laval / Brossard)",
-            pros: [
-              "Replaces BOTH cooktop AND wall oven for $8,729 CAD (saves $4k–$10k vs separate units; leave Wall Oven unselected in budget)",
-              "Iconic farmhouse/heritage analog temp gauge + real metal knobs",
-              "Massive 5.9 cu. ft. dual-convection oven fits big holiday roasts & sheet pans"
-            ],
-            cons: [
-              "Freestanding range = vertical side cracks beside cabinets/counters",
-              "Master Series lacks self-clean & Air Fry (step up to Pro PRO365ICFEPXT at $14,849 for self-clean + Air Fry + griddle)",
-              "No built-in microwave/speed oven (pair with a hidden microwave drawer)"
-            ],
-            url: "https://ca.bertazzoni.com"
-          },
-          {
             id: "miele-km7747fl",
-            badge: "Full-Surface + White LEDs",
+            subtype: "cooktop",
+            badge: "Cooktop · Full-Surface + White LEDs",
             diffHighlight: "True full-surface cooking (place up to 6 pans anywhere freely) + ultra-hard DiamondFinish glass & white LEDs (cooktop only).",
             brand: "Miele",
             model: "36″ Full-Surface Induction Cooktop (DiamondFinish)",
@@ -172,7 +214,7 @@ window.APPLIANCE_CATALOG = [
             image: "images/miele-km7747fl.png",
             priceCAD: 11249,
             priceNote: "Promo CAD ($12,499 regular on miele.ca · Cooktop only)",
-            installType: "True Flush-Mount or Proud-Mount",
+            installType: "True Flush-Mount or Proud-Mount Cooktop (Needs Wall Oven)",
             crackProfile: "Zero cracks when flush-mounted · Hairline silicone perimeter",
             controls: "SmartSelect White numerical sliders (follow each pan automatically)",
             surface: "DiamondFinish wear-resistant glass-ceramic (2× scratch resistance)",
@@ -187,11 +229,107 @@ window.APPLIANCE_CATALOG = [
               "Crisp white LEDs look much warmer/cleaner than red displays"
             ],
             cons: [
-              "Highest price point (~$3,550 more than Gaggenau)",
+              "Highest cooktop-only price point (~$3,550 more than Gaggenau)",
               "Touch sliders only (no physical magnetic knob)",
               "Requires separate wall oven(s)"
             ],
             url: "https://www.miele.ca/en/c/cooktops-2473.htm?mat=13008710&name=KM_7747_FL_Diamond"
+          },
+          {
+            id: "fp-or36sci6w1",
+            subtype: "range",
+            badge: "36″ Range · Classic White Enamel",
+            diffHighlight: "Heritage Classic White enamel with chromed cast-zinc knobs, 2 SmartZones & Pyrolytic Self-Cleaning ($12,599 CAD).",
+            brand: "Fisher & Paykel",
+            model: "Series 9 36″ Classic Induction Range (White)",
+            sku: "OR36SCI6W1",
+            image: "images/fp-or36sci6w1.png",
+            priceCAD: 12599,
+            priceNote: "$12,599 CAD at JC Perreault & Tanguay · Includes warming drawer & self-clean",
+            installType: "Freestanding 36″ Heritage Range (Cooktop + 4.9 cu. ft. Oven + Warming Drawer)",
+            crackProfile: "Freestanding range side gaps (can add gap trim strips)",
+            controls: "Heavy Chromed Cast-Zinc Physical Dials + Vintage Analog Clock",
+            surface: "Classic White Enamel Body + 5-Zone Induction Glass Top",
+            zones: "5 induction zones with 2 SmartZones (Bridge) · 4.9 cu. ft. AeroTech™ Convection + Pyrolytic Self-Clean",
+            lightStoneFit:
+              "Crisp classic white enamel blends seamlessly with white/cream shaker cabinetry and light quartzite.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Tanguay (LaSalle / Laval / Brossard), Corbeil",
+            pros: [
+              "Authentic English-country / classic white farmhouse styling with analog clock",
+              "Pyrolytic self-cleaning + telescopic full-extension racks + warming drawer",
+              "Dual SmartZone bridging for griddles and roasting pans"
+            ],
+            cons: [
+              "No dedicated Air Fry mode",
+              "Chromed hardware (not brass) and freestanding side gaps",
+              "Smaller 4.9 cu. ft. oven than Bertazzoni (5.7–5.9 cu. ft.)"
+            ],
+            url: "https://www.fisherpaykel.com/ca/"
+          },
+          {
+            id: "fulgor-f6pir365s1",
+            subtype: "range",
+            badge: "36″ Range · Italian Pro + Self-Clean",
+            diffHighlight: "Italian Sofia Pro stainless range with heavy metal knobs, Dual Convection & Pyrolytic Self-Clean (~$11,900 promo / $13,220 reg).",
+            brand: "Fulgor Milano",
+            model: "Sofia 36″ Professional Induction Range",
+            sku: "F6PIR365S1",
+            image: "images/fulgor-f6pir365s1.jpg",
+            priceCAD: 13220,
+            priceNote: "$13,220 CAD reg · Corbeil promos ~$11,900 CAD (Optional Brass/Matte Black trim kits)",
+            installType: "Freestanding 36″ Pro Range (Cooktop + 5.7 cu. ft. Self-Clean Oven)",
+            crackProfile: "Freestanding range side gaps (can add stainless gap trim strips)",
+            controls: "Heavy Commercial Metal Knobs + Digital Center Control",
+            surface: "Pro Stainless Steel (optional Brushed Brass handle/knob kit) + 5-Zone Induction",
+            zones: "5 induction zones (Bridge + Boost) · 5.7 cu. ft. Dual-Convection + Pyrolytic Self-Clean + Meat Probe",
+            lightStoneFit:
+              "Sculpted Italian stainless with optional brass accent kits pairs beautifully with honed light stone.",
+            canadaAvailability:
+              "Corbeil Électroménagers (MTL / Laval / Brossard), JC Perreault, Germain Larivière",
+            pros: [
+              "Adds Pyrolytic Self-Clean + telescopic racks + meat probe over Bertazzoni Master",
+              "Heavy commercial metal knobs with optional brushed brass trim kit",
+              "Frequently eligible for Corbeil 'Save the Tax' promo (~$1,320 off)"
+            ],
+            cons: [
+              "No round analog temp gauge (uses crisp digital display)",
+              "Freestanding range side gaps",
+              "No dedicated Air Fry basket included"
+            ],
+            url: "https://fulgormilano-appliances.ca"
+          },
+          {
+            id: "bertazzoni-pro365icfepxt",
+            subtype: "range",
+            badge: "36″ Range · Pro Air-Fry + Griddle",
+            diffHighlight: "Flagship upgrade to the Bertazzoni Master: adds Built-In Air Fry, Pyrolytic Self-Clean, Cast-Iron Griddle & Carbonio/Stainless finishes ($14,849 CAD).",
+            brand: "Bertazzoni",
+            model: "Professional Series 36″ Induction Range (Air Fry + Self-Clean)",
+            sku: "PRO365ICFEPXT",
+            image: "images/bertazzoni-pro365icfepxt.jpg",
+            priceCAD: 14849,
+            priceNote: "$14,849 CAD at JC Perreault & Corbeil (Available in Stainless Steel or Matte Carbonio)",
+            installType: "Freestanding 36″ Pro Range (Cooktop + 5.7 cu. ft. Air-Fry Self-Clean Oven)",
+            crackProfile: "Freestanding range side gaps (can add stainless gap trim strips)",
+            controls: "Heavy Physical Metal Knobs + Precision Analog/Digital Temp Gauge",
+            surface: "Pro Stainless Steel or Matte Carbonio · 5-Zone Induction + Cast-Iron Griddle",
+            zones: "5 induction zones (Right Bridge + 3.7 kW Boost) · 5.7 cu. ft. Dual Convection + Air Fry + Self-Clean",
+            lightStoneFit:
+              "The ultimate Bertazzoni showpiece—combines the Master's analog gauge & metal knobs with full Pro Air-Fry & self-clean.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers (MTL / Laval / Brossard)",
+            pros: [
+              "Checks EVERY 36″ range wish: physical knobs, analog gauge, Dual Convection, Air Fry & Self-Clean",
+              "Includes cast-iron induction griddle for the right-side bridge zone",
+              "Available in classic Stainless Steel or Matte Carbonio"
+            ],
+            cons: [
+              "$6,120 more than the Master Series MAS365INMXV",
+              "Freestanding range has vertical side gaps",
+              "No built-in microwave/speed oven"
+            ],
+            url: "https://ca.bertazzoni.com"
           }
         ]
       }
