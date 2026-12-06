@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>3D Farmhouse Kitchen · Interactive Walkthrough &amp; Renders</title>
+    <title>3D Farmhouse Kitchen · Saved "Future Layout" Walkthrough &amp; Renders</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,7 +18,6 @@
         --text: #1f1d1a;
         --muted: #6c665e;
         --accent: #9b7a47;
-        --sage: #8da087;
       }
       * { box-sizing: border-box; }
       html, body {
@@ -32,15 +31,9 @@
         color: var(--text);
         -webkit-font-smoothing: antialiased;
       }
-      #canvas-wrap {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
+      #canvas-wrap { position: fixed; inset: 0; width: 100%; height: 100%; }
       canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
-      /* Top HUD */
       .hud-top {
         position: fixed;
         top: 12px;
@@ -107,7 +100,6 @@
       }
       .renders-btn:hover { background: var(--accent); }
 
-      /* Bottom Camera Presets */
       .hud-bottom {
         position: fixed;
         bottom: calc(14px + env(safe-area-inset-bottom));
@@ -158,7 +150,6 @@
         backdrop-filter: blur(6px);
       }
 
-      /* Photorealistic Renders Modal */
       .modal-backdrop {
         position: fixed;
         inset: 0;
@@ -246,7 +237,7 @@
       <div class="hud-card">
         <a class="back-link" href="index.html">← Planner</a>
         <div class="title-wrap">
-          <span class="title-eyebrow">After-Demo Plan · 14.8′ × 17.4′ + Dinette</span>
+          <span class="title-eyebrow">Saved "Future Layout" · 15.1′ × 17.9′</span>
           <span class="title-main">3D Farmhouse Kitchen</span>
         </div>
       </div>
@@ -258,35 +249,34 @@
 
     <div class="hud-bottom">
       <div class="cam-bar" role="group" aria-label="Camera presets">
-        <button class="cam-btn active" data-cam="hero" type="button">Hero View</button>
-        <button class="cam-btn" data-cam="range" type="button">Forno 36″ Range</button>
-        <button class="cam-btn" data-cam="fridge" type="button">60″ Split Fridge</button>
-        <button class="cam-btn" data-cam="dinette" type="button">Chimney &amp; Dinette</button>
+        <button class="cam-btn active" data-cam="hero" type="button">Hero (Looking South)</button>
+        <button class="cam-btn" data-cam="south" type="button">Range &amp; Sink Wall</button>
+        <button class="cam-btn" data-cam="west" type="button">West Fridge Wall</button>
+        <button class="cam-btn" data-cam="north" type="button">North Buffet Wall</button>
         <button class="cam-btn" data-cam="top" type="button">Top-Down Plan</button>
       </div>
-      <div class="hint-pill">Drag to orbit · Scroll / pinch to zoom · Exact after-demo floorplan</div>
+      <div class="hint-pill">Drag to orbit · Scroll / pinch to zoom · Exact saved "Future Layout"</div>
     </div>
 
-    <!-- Photorealistic Renders Modal -->
     <div id="rendersModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Photorealistic Kitchen Renders">
       <div class="modal-sheet">
         <div class="modal-head">
-          <h2 class="modal-title">Photorealistic 3D Renders · Your Floorplan</h2>
+          <h2 class="modal-title">Photorealistic Renders · Saved "Future Layout"</h2>
           <button id="closeRendersBtn" class="modal-close" type="button" aria-label="Close">✕</button>
         </div>
         <div class="renders-grid">
           <figure class="render-figure">
-            <img src="images/render-hero-north.jpg" alt="Hero View of Sage Farmhouse Kitchen" />
+            <img src="images/render-hero-north.jpg" alt="Style Concept Render — Hero View" />
             <figcaption class="render-caption">
-              <strong>Angle 1 · Hero View (From Brick Chimney Across Island)</strong>
-              Sage-green shaker cabinets, exposed brick chimney, reclaimed wood ceiling beam, light veined quartzite, Forno 36″ White + Brass French-Door Induction Range, and Forno 60″ Split White + Brass Fridge on the West wall.
+              <strong>Style Concept Render 1 · Sage, Brick &amp; Forno White + Brass</strong>
+              Shows the exact material palette &amp; appliances (sage-green shaker cabinets, exposed brick chimney, reclaimed beam, light veined quartzite, Forno 36″ range &amp; 60″ split fridge). Use the live 3D viewer behind this modal to inspect your exact saved "Future Layout" geometry.
             </figcaption>
           </figure>
           <figure class="render-figure">
-            <img src="images/render-dinette-view.jpg" alt="Reverse View Looking Toward Brick Chimney and Dinette" />
+            <img src="images/render-dinette-view.jpg" alt="Style Concept Render — Reverse Angle" />
             <figcaption class="render-caption">
-              <strong>Angle 2 · Reverse View (From Dining Room Opening)</strong>
-              Shows the 60″ Forno White + Brass Split Fridge/Freezer framed in sage cabinetry, central quartzite island with ribbed amber pendants, exposed brick chimney, and sunlit Dinette beyond.
+              <strong>Style Concept Render 2 · Reverse Angle</strong>
+              Material &amp; lighting concept showing the Forno 36″ French-Door Induction Range, sage mantel hood, curved quartzite backsplash, island pendants, brick chimney, and white + brass fridge.
             </figcaption>
           </figure>
         </div>
@@ -306,34 +296,24 @@
       import * as THREE from "three";
       import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-      // --- Modal controls ---
       const modal = document.getElementById("rendersModal");
       document.getElementById("openRendersBtn").addEventListener("click", () => modal.classList.add("open"));
       document.getElementById("closeRendersBtn").addEventListener("click", () => modal.classList.remove("open"));
       modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-      // --- Procedural Textures (No external texture dependencies) ---
+      // --- Procedural Textures ---
       function makeWoodFloorTexture() {
         const c = document.createElement("canvas");
         c.width = 512; c.height = 512;
         const ctx = c.getContext("2d");
         ctx.fillStyle = "#b38252";
         ctx.fillRect(0, 0, 512, 512);
-        const planks = 8;
-        const ph = 512 / planks;
-        for (let i = 0; i < planks; i++) {
-          const shade = (i % 3 === 0 ? -10 : i % 3 === 1 ? 8 : 0);
+        const ph = 512 / 8;
+        for (let i = 0; i < 8; i++) {
+          const shade = i % 3 === 0 ? -10 : i % 3 === 1 ? 8 : 0;
           ctx.fillStyle = `rgb(${176 + shade}, ${126 + shade}, ${78 + shade})`;
           ctx.fillRect(0, i * ph + 1, 512, ph - 2);
-          ctx.strokeStyle = "rgba(85,52,25,0.22)";
-          ctx.lineWidth = 1.5;
-          for (let g = 0; g < 6; g++) {
-            ctx.beginPath();
-            ctx.moveTo(0, i * ph + 6 + g * 9);
-            ctx.bezierCurveTo(170, i * ph + 3 + g * 9, 340, i * ph + 10 + g * 9, 512, i * ph + 6 + g * 9);
-            ctx.stroke();
-          }
-          ctx.fillStyle = "rgba(65,38,16,0.45)";
+          ctx.fillStyle = "rgba(65,38,16,0.42)";
           ctx.fillRect(0, i * ph, 512, 2);
         }
         const tex = new THREE.CanvasTexture(c);
@@ -347,16 +327,15 @@
         const c = document.createElement("canvas");
         c.width = 512; c.height = 512;
         const ctx = c.getContext("2d");
-        ctx.fillStyle = "#c8beb2"; // mortar
+        ctx.fillStyle = "#c8beb2";
         ctx.fillRect(0, 0, 512, 512);
-        const rows = 14, cols = 4;
-        const rh = 512 / rows, cw = 512 / cols;
+        const rows = 14, cols = 4, rh = 512 / rows, cw = 512 / cols;
         const tones = ["#a85d46", "#9a513c", "#b56a52", "#8e4937", "#b0654e", "#9d5742"];
         for (let r = 0; r < rows; r++) {
-          const offset = (r % 2) * (cw / 2);
+          const off = (r % 2) * (cw / 2);
           for (let col = -1; col <= cols; col++) {
             ctx.fillStyle = tones[(r * 5 + col + 10) % tones.length];
-            ctx.fillRect(col * cw + offset + 3, r * rh + 3, cw - 6, rh - 6);
+            ctx.fillRect(col * cw + off + 3, r * rh + 3, cw - 6, rh - 6);
           }
         }
         const tex = new THREE.CanvasTexture(c);
@@ -409,13 +388,16 @@
         return tex;
       }
 
-      // --- Scene Setup ---
+      // --- Scene ---
       const container = document.getElementById("canvas-wrap");
       const scene = new THREE.Scene();
       scene.background = new THREE.Color("#ece7df");
 
+      // Coordinate system matches future-layout-bd64:
+      // Origin (0, 0) = grid (260, 115), 1 grid unit = 0.05 m
+      // +X = East (0..4.50m Kitchen), +Z = South (0..5.25m Kitchen), +Y = Up (0..2.65m)
       const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 40);
-      camera.position.set(5.6, 1.95, 4.7);
+      camera.position.set(3.25, 1.80, 0.72); // Standing North-East looking SOUTH across chimney peninsula!
 
       const renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -430,15 +412,14 @@
       controls.enableDamping = true;
       controls.dampingFactor = 0.07;
       controls.maxPolarAngle = Math.PI / 2 - 0.03;
-      controls.minDistance = 1.4;
+      controls.minDistance = 1.2;
       controls.maxDistance = 14;
-      controls.target.set(2.2, 1.15, 1.5);
+      controls.target.set(2.35, 1.10, 4.40);
 
-      // --- Lighting ---
+      // --- Lights ---
       scene.add(new THREE.HemisphereLight("#fff9f0", "#c2b098", 1.15));
-
       const sunLight = new THREE.DirectionalLight("#fff5e6", 1.35);
-      sunLight.position.set(3.5, 4.5, -2.5);
+      sunLight.position.set(1.5, 4.5, 8.0);
       sunLight.castShadow = true;
       sunLight.shadow.mapSize.set(2048, 2048);
       sunLight.shadow.camera.near = 0.5;
@@ -449,9 +430,9 @@
       sunLight.shadow.camera.bottom = -6;
       scene.add(sunLight);
 
-      const fillLight = new THREE.PointLight("#ffecd2", 0.9, 10);
-      fillLight.position.set(2.2, 2.25, 2.75);
-      scene.add(fillLight);
+      const islandGlow = new THREE.PointLight("#ffecd2", 0.95, 9);
+      islandGlow.position.set(2.85, 2.20, 2.85);
+      scene.add(islandGlow);
 
       // --- Materials ---
       const matFloor = new THREE.MeshStandardMaterial({ map: makeWoodFloorTexture(), roughness: 0.62 });
@@ -469,6 +450,8 @@
       const matLeather = new THREE.MeshStandardMaterial({ color: "#7a4d2f", roughness: 0.55 });
       const matDarkWood = new THREE.MeshStandardMaterial({ color: "#543927", roughness: 0.65 });
       const matPorcelain = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.16 });
+      const matLinen = new THREE.MeshStandardMaterial({ color: "#dfd5c5", roughness: 0.95 });
+      const matSky = new THREE.MeshBasicMaterial({ color: "#e5eff7" });
       const matAmberGlass = new THREE.MeshPhysicalMaterial({
         color: "#f2c179", emissive: "#e8a547", emissiveIntensity: 0.55,
         roughness: 0.18, transmission: 0.4, transparent: true, opacity: 0.92
@@ -483,150 +466,171 @@
         return m;
       }
 
-      // --- Exact Floorplan Geometry (from after-demo.json: Kitchen 4.50m x 5.25m + Dinette 3.00m x 5.15m) ---
-      const H = 2.65; // 8.7 ft ceiling
-      addBox(7.8, 0.08, 5.6, matFloor, 3.75, -0.04, 2.65, false);
+      const H = 2.65;
+      // Floor covering Kitchen (0..4.5m x 0..5.25m) + adjacent openings
+      addBox(5.6, 0.08, 5.6, matFloor, 2.35, -0.04, 2.62, false);
 
-      // North Exterior Wall (z = 0, full width 7.5m with window cutout above sink x = 2.55..3.75)
-      addBox(2.55, H, 0.14, matWall, 1.275, H / 2, -0.07, false); // West of window
-      addBox(3.75, H, 0.14, matWall, 5.625, H / 2, -0.07, false); // East of window (into Dinette)
-      addBox(1.20, 1.05, 0.14, matWall, 3.15, 0.525, -0.07, false); // Below window
-      addBox(1.20, 0.42, 0.14, matWall, 3.15, H - 0.21, -0.07, false); // Above window
-      // Window frame & glass + linen Roman shade
-      const matSky = new THREE.MeshBasicMaterial({ color: "#e5eff7" });
-      addBox(1.16, 1.18, 0.03, matSky, 3.15, 1.64, -0.06, false);
-      addBox(1.24, 0.05, 0.08, matPorcelain, 3.15, 1.06, -0.02);
-      addBox(1.24, 0.05, 0.08, matPorcelain, 3.15, 2.23, -0.02);
-      addBox(0.05, 1.22, 0.08, matPorcelain, 2.55, 1.64, -0.02);
-      addBox(0.05, 1.22, 0.08, matPorcelain, 3.75, 1.64, -0.02);
-      const matLinen = new THREE.MeshStandardMaterial({ color: "#dfd5c5", roughness: 0.95 });
-      addBox(1.10, 0.42, 0.04, matLinen, 3.15, 1.98, 0.01);
+      // --- SOUTH EXTERIOR WALL (z = 5.25m) — MAIN SINK & RANGE WALL ---
+      // Window op-ag08xm at x = 1.44m (width 0.84m -> 1.02..1.86m)
+      addBox(1.02, H, 0.14, matWall, 0.51, H / 2, 5.32, false);
+      addBox(2.64, H, 0.14, matWall, 3.18, H / 2, 5.32, false);
+      addBox(0.84, 1.05, 0.14, matWall, 1.44, 0.525, 5.32, false);
+      addBox(0.84, 0.42, 0.14, matWall, 1.44, H - 0.21, 5.32, false);
+      // South window trim + linen Roman shade
+      addBox(0.82, 1.18, 0.03, matSky, 1.44, 1.64, 5.30, false);
+      addBox(0.90, 0.05, 0.08, matPorcelain, 1.44, 1.06, 5.26);
+      addBox(0.90, 0.05, 0.08, matPorcelain, 1.44, 2.23, 5.26);
+      addBox(0.05, 1.22, 0.08, matPorcelain, 1.00, 1.64, 5.26);
+      addBox(0.05, 1.22, 0.08, matPorcelain, 1.88, 1.64, 5.26);
+      addBox(0.78, 0.40, 0.04, matLinen, 1.44, 1.98, 5.23);
 
-      // West Wall (x = 0): solid North stub (z=0..0.75), open Dining Room pass-through (z=0.75..1.95), solid South-West fridge wall (z=1.95..5.25)
-      addBox(0.14, H, 0.75, matWall, -0.07, H / 2, 0.375, false);
-      addBox(0.14, H, 3.30, matWall, -0.07, H / 2, 3.60, false);
-      addBox(0.14, 0.45, 1.20, matWall, -0.07, H - 0.225, 1.35, false); // Header over Dining Room opening
+      // South Beadboard Backsplash + Curved Quartzite Slab behind 36" Range (x=3.35)
+      addBox(4.46, 0.58, 0.02, matBeadboard, 2.25, 1.21, 5.24, false);
+      addBox(1.04, 0.78, 0.025, matQuartzite, 3.35, 1.30, 5.22, false);
 
-      // East Dinette Wall (x = 7.50) — partial subtle backdrop
-      addBox(0.14, H, 5.20, matWall, 7.57, H / 2, 2.60, false);
+      // South Base Cabinets (exact fixture coordinates):
+      // fx-9b8djn (SW corner x=0..0.98)
+      addBox(0.98, 0.88, 0.60, matSage, 0.49, 0.44, 4.94);
+      addBox(1.00, 0.04, 0.63, matQuartzite, 0.49, 0.90, 4.93);
+      // fx-pm0wz0 (Farmhouse Apron Sink x=0.98..1.90, centered 1.44 under window)
+      addBox(0.92, 0.64, 0.60, matSage, 1.44, 0.32, 4.94);
+      addBox(0.86, 0.24, 0.62, matPorcelain, 1.44, 0.77, 4.92);
+      addBox(0.76, 0.02, 0.44, matDarkGlass, 1.44, 0.885, 4.95, false);
+      addBox(0.03, 0.34, 0.03, matBrass, 1.44, 1.07, 5.16);
+      addBox(0.03, 0.03, 0.16, matBrass, 1.44, 1.24, 5.09);
+      // fx-evffgy (Mid cabinet between sink & range x=1.90..2.88)
+      addBox(0.98, 0.88, 0.60, matSage, 2.39, 0.44, 4.94);
+      addBox(1.00, 0.04, 0.63, matQuartzite, 2.39, 0.90, 4.93);
+      // fx-llrrbq (SE corner cabinet right of range x=3.82..4.48)
+      addBox(0.66, 0.88, 0.60, matSage, 4.15, 0.44, 4.94);
+      addBox(0.68, 0.04, 0.63, matQuartzite, 4.15, 0.90, 4.93);
 
-      // --- EXPOSED RED-BROWN BRICK CHIMNEY (exact after-demo.json position: x=3.95..4.50, z=2.20..2.85) ---
-      addBox(0.58, H, 0.68, matBrick, 4.24, H / 2, 2.52);
+      // South Upper Cabinets + Sage Mantel Hood over Range (x=3.35)
+      addBox(0.86, 0.96, 0.34, matSage, 0.45, 1.98, 5.07); // SW upper
+      addBox(0.76, 0.96, 0.34, matSage, 2.38, 1.98, 5.07); // Between window & hood
+      addBox(1.04, 0.80, 0.46, matSage, 3.35, 2.08, 5.01); // Mantel Hood
+      addBox(1.10, 0.07, 0.50, matSageTrim, 3.35, 1.68, 4.99);
+      addBox(0.60, 0.96, 0.34, matSage, 4.18, 1.98, 5.07); // SE upper
 
-      // --- RECLAIMED RUSTIC DARK WOOD CEILING BEAM (spanning West Wall -> Brick Chimney -> Dinette) ---
-      addBox(7.55, 0.24, 0.22, matBeam, 3.75, H - 0.12, 2.52);
-
-      // --- NORTH PERIMETER CABINETRY (z = 0..0.62, x = 0..4.50) ---
-      // Beadboard backsplash
-      addBox(4.48, 0.56, 0.02, matBeadboard, 2.24, 1.20, 0.01, false);
-      // Curved/tall quartzite slab backsplash behind 36" range
-      addBox(1.06, 0.78, 0.025, matQuartzite, 1.65, 1.30, 0.02, false);
-
-      // Base cabinets left of range (x = 0.02..1.18)
-      addBox(1.16, 0.88, 0.60, matSage, 0.60, 0.44, 0.31);
-      addBox(1.18, 0.04, 0.63, matQuartzite, 0.60, 0.90, 0.32);
-
-      // Base cabinets between range & sink (x = 2.12..2.72)
-      addBox(0.60, 0.88, 0.60, matSage, 2.42, 0.44, 0.31);
-      addBox(0.62, 0.04, 0.63, matQuartzite, 2.42, 0.90, 0.32);
-
-      // Sink base + White Fireclay Apron-Front Farmhouse Sink (x = 2.72..3.58)
-      addBox(0.86, 0.64, 0.60, matSage, 3.15, 0.32, 0.31);
-      addBox(0.84, 0.24, 0.62, matPorcelain, 3.15, 0.77, 0.33); // Apron sink
-      addBox(0.74, 0.02, 0.46, matDarkGlass, 3.15, 0.885, 0.31, false); // Sink basin depth illusion
-      // Brass gooseneck faucet
-      addBox(0.03, 0.34, 0.03, matBrass, 3.15, 1.07, 0.08);
-      addBox(0.03, 0.03, 0.16, matBrass, 3.15, 1.24, 0.15);
-
-      // Base cabinets right of sink (x = 3.58..4.48)
-      addBox(0.90, 0.88, 0.60, matSage, 4.03, 0.44, 0.31);
-      addBox(0.92, 0.04, 0.63, matQuartzite, 4.03, 0.90, 0.32);
-
-      // Upper sage cabinets + Custom Wood Mantel Range Hood
-      addBox(0.92, 0.96, 0.34, matSage, 0.62, 1.98, 0.18); // Left upper
-      addBox(0.96, 0.06, 0.38, matSageTrim, 0.62, 2.48, 0.19); // Crown
-      addBox(1.04, 0.80, 0.46, matSage, 1.65, 2.08, 0.24); // Painted Mantel Hood
-      addBox(1.10, 0.07, 0.50, matSageTrim, 1.65, 1.68, 0.25); // Hood trim ledge
-      addBox(0.38, 0.96, 0.34, matSage, 2.34, 1.98, 0.18); // Narrow upper left of window
-      addBox(0.68, 0.96, 0.34, matSage, 4.12, 1.98, 0.18); // Right upper
-
-      // Brass pulls on perimeter cabinets
-      [0.60, 2.42, 3.00, 3.30, 4.03].forEach((px) => {
-        addBox(0.11, 0.018, 0.02, matBrass, px, 0.72, 0.62);
+      // Brass pulls on South cabinets (facing North -Z)
+      [0.52, 1.30, 1.58, 2.39, 4.15].forEach((px) => {
+        addBox(0.11, 0.018, 0.02, matBrass, px, 0.72, 4.63);
       });
 
-      // --- FORNO TORINO 36" WHITE + ANTIQUE BRASS FRENCH-DOOR INDUCTION RANGE (x = 1.65, width = 0.91m) ---
-      addBox(0.91, 0.90, 0.66, matWhiteAppliance, 1.65, 0.45, 0.34);
-      addBox(0.89, 0.02, 0.58, matDarkGlass, 1.65, 0.91, 0.33); // Induction glass top
-      // Twin French Oven Doors with dark windows + antique brass vertical handles
-      addBox(0.42, 0.52, 0.03, matWhiteAppliance, 1.43, 0.46, 0.68);
-      addBox(0.42, 0.52, 0.03, matWhiteAppliance, 1.87, 0.46, 0.68);
-      addBox(0.26, 0.34, 0.02, matDarkGlass, 1.41, 0.46, 0.695);
-      addBox(0.26, 0.34, 0.02, matDarkGlass, 1.89, 0.46, 0.695);
-      addBox(0.022, 0.40, 0.035, matBrass, 1.60, 0.46, 0.71); // Left brass handle
-      addBox(0.022, 0.40, 0.035, matBrass, 1.70, 0.46, 0.71); // Right brass handle
-      // 7 Antique Brass Knobs along control fascia
+      // --- FORNO TORINO 36" WHITE + ANTIQUE BRASS FRENCH-DOOR INDUCTION RANGE (fx-3syul7: x=3.35, z=4.90, facing North) ---
+      addBox(0.91, 0.90, 0.66, matWhiteAppliance, 3.35, 0.45, 4.91);
+      addBox(0.89, 0.02, 0.58, matDarkGlass, 3.35, 0.91, 4.92);
+      // Twin French Oven Doors facing North (-Z)
+      addBox(0.42, 0.52, 0.03, matWhiteAppliance, 3.13, 0.46, 4.57);
+      addBox(0.42, 0.52, 0.03, matWhiteAppliance, 3.57, 0.46, 4.57);
+      addBox(0.26, 0.34, 0.02, matDarkGlass, 3.11, 0.46, 4.555);
+      addBox(0.26, 0.34, 0.02, matDarkGlass, 3.59, 0.46, 4.555);
+      addBox(0.022, 0.40, 0.035, matBrass, 3.30, 0.46, 4.54);
+      addBox(0.022, 0.40, 0.035, matBrass, 3.40, 0.46, 4.54);
       for (let k = 0; k < 7; k++) {
-        const kx = 1.28 + k * 0.123;
+        const kx = 2.98 + k * 0.123;
         const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.03, 16), matBrass);
         knob.rotation.x = Math.PI / 2;
-        knob.position.set(kx, 0.81, 0.685);
+        knob.position.set(kx, 0.81, 4.565);
         scene.add(knob);
       }
 
-      // --- WEST WALL: FORNO MADERNO 60" WHITE + ANTIQUE BRASS SPLIT FRIDGE/FREEZER (x = 0, z = 3.55, width = 1.52m) ---
-      // Flanking sage-green floor-to-ceiling pantry cabinets
-      addBox(0.68, 2.38, 0.74, matSage, 0.34, 1.19, 2.38); // North pantry
-      addBox(0.68, 2.38, 0.88, matSage, 0.34, 1.19, 4.74); // South pantry
-      addBox(0.70, 0.28, 3.22, matSageTrim, 0.35, 2.50, 3.58); // Top soffit/crown across pantry wall
-      // 60" Split Fridge/Freezer Twin Pair (z = 2.79..4.31)
-      addBox(0.70, 2.16, 1.52, matSteelTrim, 0.35, 1.08, 3.55); // Built-in louvered trim frame
-      addBox(0.04, 1.68, 0.70, matWhiteAppliance, 0.70, 1.08, 3.18); // Left tall white door
-      addBox(0.04, 1.68, 0.70, matWhiteAppliance, 0.70, 1.08, 3.92); // Right tall white door
-      addBox(0.035, 0.92, 0.025, matBrass, 0.74, 1.15, 3.49); // Left antique brass handle
-      addBox(0.035, 0.92, 0.025, matBrass, 0.74, 1.15, 3.61); // Right antique brass handle
+      // --- WEST WALL (x = 0): DINING OPENING + FRIDGE & PANTRY + L-RETURN ---
+      // Solid NW stub (z=0..0.90), Open Dining Room pass-through (z=0.90..2.00), Solid SW Fridge Wall (z=2.00..5.25)
+      addBox(0.14, H, 0.90, matWall, -0.07, H / 2, 0.45, false);
+      addBox(0.14, 0.45, 1.10, matWall, -0.07, H - 0.225, 1.45, false);
+      addBox(0.14, H, 3.25, matWall, -0.07, H / 2, 3.625, false);
 
-      // --- CENTER FARMHOUSE KITCHEN ISLAND (2.20m x 1.05m, centered x=2.35, z=2.70) ---
-      addBox(2.14, 0.88, 0.88, matSage, 2.35, 0.44, 2.66);
-      addBox(2.26, 0.05, 1.08, matQuartzite, 2.35, 0.905, 2.72); // Overhang on south side for stools
-      // 3 Wood & Leather Counter Stools along South side of island
-      [1.65, 2.35, 3.05].forEach((sx) => {
+      // fx-e1wlnq (Tall Sage Pantry north of fridge: z=2.05..2.58)
+      addBox(0.62, 2.38, 0.52, matSage, 0.31, 1.19, 2.31);
+      addBox(0.02, 0.14, 0.02, matBrass, 0.63, 1.15, 2.48);
+
+      // fx-ufsvm7 (Forno White + Brass Fridge at z=2.60..3.52, facing East +X)
+      addBox(0.70, 2.16, 0.92, matSteelTrim, 0.35, 1.08, 3.06);
+      addBox(0.04, 1.68, 0.42, matWhiteAppliance, 0.70, 1.08, 2.84);
+      addBox(0.04, 1.68, 0.42, matWhiteAppliance, 0.70, 1.08, 3.28);
+      addBox(0.035, 0.88, 0.024, matBrass, 0.74, 1.15, 3.01);
+      addBox(0.035, 0.88, 0.024, matBrass, 0.74, 1.15, 3.11);
+      addBox(0.68, 0.30, 0.96, matSage, 0.34, 2.31, 3.06); // Over-fridge cabinet
+
+      // fx-drwcgr (West L-return base + upper cabinet connecting fridge to South wall: z=3.54..4.64)
+      addBox(0.60, 0.88, 1.10, matSage, 0.30, 0.44, 4.09);
+      addBox(0.63, 0.04, 1.12, matQuartzite, 0.31, 0.90, 4.09);
+      addBox(0.34, 0.96, 1.04, matSage, 0.17, 1.98, 4.09);
+      addBox(0.02, 0.018, 0.11, matBrass, 0.61, 0.72, 4.09);
+
+      // --- NORTH WALL (z = 0): 12-FT BUFFET / COFFEE BAR RUN + NORTH WINDOW + NW PANTRY ---
+      // North Window op-1gc2qv at x=1.40m (width 0.84m -> 0.98..1.82m)
+      addBox(0.98, H, 0.14, matWall, 0.49, H / 2, -0.07, false);
+      addBox(2.68, H, 0.14, matWall, 3.16, H / 2, -0.07, false);
+      addBox(0.84, 1.05, 0.14, matWall, 1.40, 0.525, -0.07, false);
+      addBox(0.84, 0.42, 0.14, matWall, 1.40, H - 0.21, -0.07, false);
+      addBox(0.82, 1.18, 0.03, matSky, 1.40, 1.64, -0.05, false);
+      addBox(0.90, 0.05, 0.08, matPorcelain, 1.40, 1.06, -0.01);
+      addBox(0.90, 0.05, 0.08, matPorcelain, 1.40, 2.23, -0.01);
+      addBox(0.78, 0.38, 0.04, matLinen, 1.40, 1.98, 0.02);
+
+      // fx-bnd2cr (NW Corner Tall Pantry: x=0.05..0.65, z=0.05..0.65)
+      addBox(0.60, 2.38, 0.60, matSage, 0.35, 1.19, 0.35);
+      // fx-hufwm0 (Long 12-ft North Buffet Cabinet Run: x=0.68..4.45, z=0.02..0.62)
+      addBox(3.76, 0.88, 0.60, matSage, 2.56, 0.44, 0.32);
+      addBox(3.80, 0.04, 0.63, matQuartzite, 2.56, 0.90, 0.33);
+      addBox(2.40, 0.96, 0.34, matSage, 3.22, 1.98, 0.18); // Upper buffet cabinetry east of North window
+      [1.10, 1.85, 2.65, 3.45, 4.10].forEach((px) => {
+        addBox(0.11, 0.018, 0.02, matBrass, px, 0.72, 0.63);
+      });
+
+      // --- EAST SIDE (x = 4.50m): EXPOSED BRICK CHIMNEY + LAUNDRY ROOM WALL ---
+      // North-East stub (z=0..0.90), open passage (z=0.90..1.90), Brick Chimney (x=4.00..4.50, z=2.30..2.90), Solid Laundry Wall (z=2.90..5.25)
+      addBox(0.14, H, 0.90, matWall, 4.57, H / 2, 0.45, false);
+      addBox(0.14, H, 2.35, matWall, 4.57, H / 2, 4.075, false);
+
+      // EXPOSED RED-BROWN BRICK CHIMNEY (exact future-layout-bd64 position!)
+      addBox(0.52, H, 0.64, matBrick, 4.24, H / 2, 2.60);
+
+      // fx-n2mo3q (Small sage cabinet wrapping south side of chimney: x=4.00..4.46, z=2.94..3.50)
+      addBox(0.46, 0.88, 0.56, matSage, 4.23, 0.44, 3.22);
+      addBox(0.48, 0.04, 0.58, matQuartzite, 4.23, 0.90, 3.22);
+
+      // RECLAIMED RUSTIC DARK WOOD CEILING BEAM (West wall -> Brick Chimney)
+      addBox(4.52, 0.24, 0.22, matBeam, 2.25, H - 0.12, 2.60);
+
+      // --- PENINSULA / ISLAND BUTT-JOINED TO BRICK CHIMNEY (fx-6wvm1r: x=1.75..4.00, z=2.30..3.50) ---
+      addBox(2.22, 0.88, 0.92, matSage, 2.88, 0.44, 2.98);
+      addBox(2.26, 0.05, 1.20, matQuartzite, 2.87, 0.905, 2.90); // North seating overhang!
+
+      // 3 Wood & Leather Stools along the NORTH side of the peninsula (z=2.14, facing South toward range & sink!)
+      [2.15, 2.85, 3.55].forEach((sx) => {
         const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.06, 20), matLeather);
-        seat.position.set(sx, 0.65, 3.28);
+        seat.position.set(sx, 0.65, 2.18);
         seat.castShadow = true;
         scene.add(seat);
-        addBox(0.32, 0.16, 0.035, matDarkWood, sx, 0.84, 3.46); // Curved-style backrest
-        addBox(0.03, 0.22, 0.03, matDarkWood, sx - 0.11, 0.74, 3.44);
-        addBox(0.03, 0.22, 0.03, matDarkWood, sx + 0.11, 0.74, 3.44);
+        addBox(0.32, 0.16, 0.035, matDarkWood, sx, 0.84, 2.00);
+        addBox(0.03, 0.22, 0.03, matDarkWood, sx - 0.11, 0.74, 2.02);
+        addBox(0.03, 0.22, 0.03, matDarkWood, sx + 0.11, 0.74, 2.02);
         [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]].forEach(([dx, dz]) => {
-          addBox(0.03, 0.64, 0.03, matDarkWood, sx + dx, 0.32, 3.28 + dz);
+          addBox(0.03, 0.64, 0.03, matDarkWood, sx + dx, 0.32, 2.18 + dz);
         });
       });
 
-      // 3 Vintage Ribbed Amber-Glass Pendant Lights over Island
-      [1.65, 2.35, 3.05].forEach((px) => {
+      // 3 Vintage Ribbed Amber-Glass Pendant Lights over Peninsula
+      [2.15, 2.85, 3.55].forEach((px) => {
         const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.76, 8), matBrass);
-        chain.position.set(px, 2.27, 2.70);
+        chain.position.set(px, 2.27, 2.90);
         scene.add(chain);
         const shade = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 16), matAmberGlass);
         shade.scale.set(1, 1.25, 1);
-        shade.position.set(px, 1.82, 2.70);
+        shade.position.set(px, 1.82, 2.90);
         scene.add(shade);
       });
 
-      // --- DINETTE FARMHOUSE TABLE (East of Brick Chimney, x = 5.95, z = 2.65) ---
-      addBox(1.50, 0.05, 0.92, matDarkWood, 5.95, 0.76, 2.65);
-      [[-0.66, -0.38], [0.66, -0.38], [-0.66, 0.38], [0.66, 0.38]].forEach(([dx, dz]) => {
-        addBox(0.06, 0.74, 0.06, matDarkWood, 5.95 + dx, 0.37, 2.65 + dz);
-      });
-
-      // --- Camera Presets ---
+      // --- Camera Presets (Exact Future Layout) ---
       const PRESETS = {
-        hero:    { pos: [5.55, 1.82, 4.85], target: [2.10, 1.10, 1.35] },
-        range:   { pos: [2.25, 1.48, 2.05], target: [2.10, 1.05, 0.20] },
-        fridge:  { pos: [2.85, 1.55, 3.55], target: [0.40, 1.15, 3.55] },
-        dinette: { pos: [0.95, 1.75, 1.35], target: [4.25, 1.15, 2.60] },
-        top:     { pos: [3.20, 8.80, 3.20], target: [3.20, 0.00, 2.40] }
+        hero:  { pos: [3.25, 1.80, 0.72], target: [2.35, 1.10, 4.40] },
+        south: { pos: [2.35, 1.48, 3.65], target: [2.45, 1.05, 5.10] },
+        west:  { pos: [2.55, 1.55, 3.35], target: [0.35, 1.15, 3.25] },
+        north: { pos: [2.25, 1.65, 4.35], target: [2.40, 1.10, 0.45] },
+        top:   { pos: [2.25, 8.60, 2.65], target: [2.25, 0.00, 2.62] }
       };
 
       let anim = null;
@@ -648,8 +652,6 @@
       document.querySelectorAll(".cam-btn").forEach((btn) =>
         btn.addEventListener("click", () => flyTo(btn.dataset.cam))
       );
-
-      // Cancel preset flight if user grabs the camera
       controls.addEventListener("start", () => { anim = null; });
 
       window.addEventListener("resize", () => {
