@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>3D Farmhouse Kitchen · Interactive Walkthrough &amp; Renders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f8f6f2;
+        --surface: rgba(255, 255, 255, 0.94);
+        --border: #e2dad0;
+        --text: #1f1d1a;
+        --muted: #6c665e;
+        --accent: #9b7a47;
+        --sage: #8da087;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #eae5dc;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      #canvas-wrap {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+      /* Top HUD */
+      .hud-top {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        pointer-events: none;
+        flex-wrap: wrap;
+      }
+      .hud-card {
+        pointer-events: auto;
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px 14px;
+        box-shadow: 0 6px 24px rgba(31, 29, 26, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .back-link {
+        text-decoration: none;
+        color: var(--text);
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: #f2ede6;
+        white-space: nowrap;
+      }
+      .back-link:hover { background: #e8e0d5; }
+      .title-wrap { display: flex; flex-direction: column; }
+      .title-eyebrow {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .title-main {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .renders-btn {
+        pointer-events: auto;
+        border: none;
+        background: var(--text);
+        color: #fff;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 11px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(31, 29, 26, 0.18);
+        min-height: 44px;
+      }
+      .renders-btn:hover { background: var(--accent); }
+
+      /* Bottom Camera Presets */
+      .hud-bottom {
+        position: fixed;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        left: 12px;
+        right: 12px;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        pointer-events: none;
+      }
+      .cam-bar {
+        pointer-events: auto;
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 5px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        box-shadow: 0 8px 28px rgba(31, 29, 26, 0.1);
+        max-width: 100%;
+      }
+      .cam-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        min-height: 38px;
+        transition: all 0.18s ease;
+      }
+      .cam-btn:hover { color: var(--text); background: #f2ede6; }
+      .cam-btn.active { background: var(--accent); color: #fff; }
+      .hint-pill {
+        background: rgba(31, 29, 26, 0.72);
+        color: #fff;
+        font-size: 12px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        backdrop-filter: blur(6px);
+      }
+
+      /* Photorealistic Renders Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(24, 22, 19, 0.76);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .modal-backdrop.open { display: flex; }
+      .modal-sheet {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        max-width: 1060px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 20px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .modal-title {
+        margin: 0;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 28px;
+      }
+      .modal-close {
+        border: 1px solid var(--border);
+        background: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .renders-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      .render-figure {
+        margin: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .render-figure img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #e8e2d9;
+      }
+      .render-caption {
+        padding: 12px 14px;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .render-caption strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+      @media (max-width: 680px) {
+        .title-main { font-size: 18px; }
+        .hud-card { padding: 8px 10px; gap: 8px; }
+        .cam-bar { border-radius: 16px; padding: 5px; }
+        .cam-btn { font-size: 12.5px; padding: 7px 10px; }
+        .hint-pill { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-wrap"></div>
+
+    <div class="hud-top">
+      <div class="hud-card">
+        <a class="back-link" href="index.html">← Planner</a>
+        <div class="title-wrap">
+          <span class="title-eyebrow">After-Demo Plan · 14.8′ × 17.4′ + Dinette</span>
+          <span class="title-main">3D Farmhouse Kitchen</span>
+        </div>
+      </div>
+
+      <button id="openRendersBtn" class="renders-btn" type="button">
+        Photorealistic Renders (2)
+      </button>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="cam-bar" role="group" aria-label="Camera presets">
+        <button class="cam-btn active" data-cam="hero" type="button">Hero View</button>
+        <button class="cam-btn" data-cam="range" type="button">Forno 36″ Range</button>
+        <button class="cam-btn" data-cam="fridge" type="button">60″ Split Fridge</button>
+        <button class="cam-btn" data-cam="dinette" type="button">Chimney &amp; Dinette</button>
+        <button class="cam-btn" data-cam="top" type="button">Top-Down Plan</button>
+      </div>
+      <div class="hint-pill">Drag to orbit · Scroll / pinch to zoom · Exact after-demo floorplan</div>
+    </div>
+
+    <!-- Photorealistic Renders Modal -->
+    <div id="rendersModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Photorealistic Kitchen Renders">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 class="modal-title">Photorealistic 3D Renders · Your Floorplan</h2>
+          <button id="closeRendersBtn" class="modal-close" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="renders-grid">
+          <figure class="render-figure">
+            <img src="images/render-hero-north.jpg" alt="Hero View of Sage Farmhouse Kitchen" />
+            <figcaption class="render-caption">
+              <strong>Angle 1 · Hero View (From Brick Chimney Across Island)</strong>
+              Sage-green shaker cabinets, exposed brick chimney, reclaimed wood ceiling beam, light veined quartzite, Forno 36″ White + Brass French-Door Induction Range, and Forno 60″ Split White + Brass Fridge on the West wall.
+            </figcaption>
+          </figure>
+          <figure class="render-figure">
+            <img src="images/render-dinette-view.jpg" alt="Reverse View Looking Toward Brick Chimney and Dinette" />
+            <figcaption class="render-caption">
+              <strong>Angle 2 · Reverse View (From Dining Room Opening)</strong>
+              Shows the 60″ Forno White + Brass Split Fridge/Freezer framed in sage cabinetry, central quartzite island with ribbed amber pendants, exposed brick chimney, and sunlit Dinette beyond.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+      // --- Modal controls ---
+      const modal = document.getElementById("rendersModal");
+      document.getElementById("openRendersBtn").addEventListener("click", () => modal.classList.add("open"));
+      document.getElementById("closeRendersBtn").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+      // --- Procedural Textures (No external texture dependencies) ---
+      function makeWoodFloorTexture() {
+        const c = document.createElement("canvas");
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#b38252";
+        ctx.fillRect(0, 0, 512, 512);
+        const planks = 8;
+        const ph = 512 / planks;
+        for (let i = 0; i < planks; i++) {
+          const shade = (i % 3 === 0 ? -10 : i % 3 === 1 ? 8 : 0);
+          ctx.fillStyle = `rgb(${176 + shade}, ${126 + shade}, ${78 + shade})`;
+          ctx.fillRect(0, i * ph + 1, 512, ph - 2);
+          ctx.strokeStyle = "rgba(85,52,25,0.22)";
+          ctx.lineWidth = 1.5;
+          for (let g = 0; g < 6; g++) {
+            ctx.beginPath();
+            ctx.moveTo(0, i * ph + 6 + g * 9);
+            ctx.bezierCurveTo(170, i * ph + 3 + g * 9, 340, i * ph + 10 + g * 9, 512, i * ph + 6 + g * 9);
+            ctx.stroke();
+          }
+          ctx.fillStyle = "rgba(65,38,16,0.45)";
+          ctx.fillRect(0, i * ph, 512, 2);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(4, 4);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function makeBrickTexture() {
+        const c = document.createElement("canvas");
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#c8beb2"; // mortar
+        ctx.fillRect(0, 0, 512, 512);
+        const rows = 14, cols = 4;
+        const rh = 512 / rows, cw = 512 / cols;
+        const tones = ["#a85d46", "#9a513c", "#b56a52", "#8e4937", "#b0654e", "#9d5742"];
+        for (let r = 0; r < rows; r++) {
+          const offset = (r % 2) * (cw / 2);
+          for (let col = -1; col <= cols; col++) {
+            ctx.fillStyle = tones[(r * 5 + col + 10) % tones.length];
+            ctx.fillRect(col * cw + offset + 3, r * rh + 3, cw - 6, rh - 6);
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1.2, 3.2);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function makeQuartziteTexture() {
+        const c = document.createElement("canvas");
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#f2efe9";
+        ctx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 24; i++) {
+          ctx.strokeStyle = `rgba(145, 138, 128, ${0.08 + (i % 4) * 0.04})`;
+          ctx.lineWidth = 1 + (i % 3) * 1.4;
+          ctx.beginPath();
+          const y0 = (i * 29) % 512;
+          ctx.moveTo(0, y0);
+          ctx.bezierCurveTo(160, y0 - 30 + (i % 5) * 12, 340, y0 + 25 - (i % 4) * 10, 512, (y0 + 60) % 512);
+          ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 2);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function makeReclaimedBeamTexture() {
+        const c = document.createElement("canvas");
+        c.width = 512; c.height = 128;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#6c4f38";
+        ctx.fillRect(0, 0, 512, 128);
+        for (let i = 0; i < 45; i++) {
+          ctx.strokeStyle = i % 2 ? "rgba(42,27,15,0.4)" : "rgba(135,105,78,0.28)";
+          ctx.lineWidth = 1 + (i % 3);
+          ctx.beginPath();
+          ctx.moveTo(0, (i * 5) % 128);
+          ctx.lineTo(512, ((i * 5) + (i % 7) - 3) % 128);
+          ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(3, 1);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      // --- Scene Setup ---
+      const container = document.getElementById("canvas-wrap");
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color("#ece7df");
+
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 40);
+      camera.position.set(5.6, 1.95, 4.7);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      container.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.maxPolarAngle = Math.PI / 2 - 0.03;
+      controls.minDistance = 1.4;
+      controls.maxDistance = 14;
+      controls.target.set(2.2, 1.15, 1.5);
+
+      // --- Lighting ---
+      scene.add(new THREE.HemisphereLight("#fff9f0", "#c2b098", 1.15));
+
+      const sunLight = new THREE.DirectionalLight("#fff5e6", 1.35);
+      sunLight.position.set(3.5, 4.5, -2.5);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.camera.near = 0.5;
+      sunLight.shadow.camera.far = 16;
+      sunLight.shadow.camera.left = -6;
+      sunLight.shadow.camera.right = 8;
+      sunLight.shadow.camera.top = 6;
+      sunLight.shadow.camera.bottom = -6;
+      scene.add(sunLight);
+
+      const fillLight = new THREE.PointLight("#ffecd2", 0.9, 10);
+      fillLight.position.set(2.2, 2.25, 2.75);
+      scene.add(fillLight);
+
+      // --- Materials ---
+      const matFloor = new THREE.MeshStandardMaterial({ map: makeWoodFloorTexture(), roughness: 0.62 });
+      const matWall = new THREE.MeshStandardMaterial({ color: "#f6f3ec", roughness: 0.9 });
+      const matBeadboard = new THREE.MeshStandardMaterial({ color: "#f5f1e6", roughness: 0.78 });
+      const matSage = new THREE.MeshStandardMaterial({ color: "#9ead96", roughness: 0.52 });
+      const matSageTrim = new THREE.MeshStandardMaterial({ color: "#8c9c84", roughness: 0.55 });
+      const matQuartzite = new THREE.MeshStandardMaterial({ map: makeQuartziteTexture(), roughness: 0.22, metalness: 0.04 });
+      const matBrick = new THREE.MeshStandardMaterial({ map: makeBrickTexture(), roughness: 0.88 });
+      const matBeam = new THREE.MeshStandardMaterial({ map: makeReclaimedBeamTexture(), roughness: 0.82 });
+      const matWhiteAppliance = new THREE.MeshStandardMaterial({ color: "#f6f5f2", roughness: 0.28, metalness: 0.05 });
+      const matBrass = new THREE.MeshStandardMaterial({ color: "#b69156", roughness: 0.32, metalness: 0.82 });
+      const matDarkGlass = new THREE.MeshStandardMaterial({ color: "#1d1d1f", roughness: 0.18, metalness: 0.2 });
+      const matSteelTrim = new THREE.MeshStandardMaterial({ color: "#c9ccd0", roughness: 0.35, metalness: 0.7 });
+      const matLeather = new THREE.MeshStandardMaterial({ color: "#7a4d2f", roughness: 0.55 });
+      const matDarkWood = new THREE.MeshStandardMaterial({ color: "#543927", roughness: 0.65 });
+      const matPorcelain = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.16 });
+      const matAmberGlass = new THREE.MeshPhysicalMaterial({
+        color: "#f2c179", emissive: "#e8a547", emissiveIntensity: 0.55,
+        roughness: 0.18, transmission: 0.4, transparent: true, opacity: 0.92
+      });
+
+      function addBox(w, h, d, mat, x, y, z, shadow = true) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x, y, z);
+        m.castShadow = shadow;
+        m.receiveShadow = true;
+        scene.add(m);
+        return m;
+      }
+
+      // --- Exact Floorplan Geometry (from after-demo.json: Kitchen 4.50m x 5.25m + Dinette 3.00m x 5.15m) ---
+      const H = 2.65; // 8.7 ft ceiling
+      addBox(7.8, 0.08, 5.6, matFloor, 3.75, -0.04, 2.65, false);
+
+      // North Exterior Wall (z = 0, full width 7.5m with window cutout above sink x = 2.55..3.75)
+      addBox(2.55, H, 0.14, matWall, 1.275, H / 2, -0.07, false); // West of window
+      addBox(3.75, H, 0.14, matWall, 5.625, H / 2, -0.07, false); // East of window (into Dinette)
+      addBox(1.20, 1.05, 0.14, matWall, 3.15, 0.525, -0.07, false); // Below window
+      addBox(1.20, 0.42, 0.14, matWall, 3.15, H - 0.21, -0.07, false); // Above window
+      // Window frame & glass + linen Roman shade
+      const matSky = new THREE.MeshBasicMaterial({ color: "#e5eff7" });
+      addBox(1.16, 1.18, 0.03, matSky, 3.15, 1.64, -0.06, false);
+      addBox(1.24, 0.05, 0.08, matPorcelain, 3.15, 1.06, -0.02);
+      addBox(1.24, 0.05, 0.08, matPorcelain, 3.15, 2.23, -0.02);
+      addBox(0.05, 1.22, 0.08, matPorcelain, 2.55, 1.64, -0.02);
+      addBox(0.05, 1.22, 0.08, matPorcelain, 3.75, 1.64, -0.02);
+      const matLinen = new THREE.MeshStandardMaterial({ color: "#dfd5c5", roughness: 0.95 });
+      addBox(1.10, 0.42, 0.04, matLinen, 3.15, 1.98, 0.01);
+
+      // West Wall (x = 0): solid North stub (z=0..0.75), open Dining Room pass-through (z=0.75..1.95), solid South-West fridge wall (z=1.95..5.25)
+      addBox(0.14, H, 0.75, matWall, -0.07, H / 2, 0.375, false);
+      addBox(0.14, H, 3.30, matWall, -0.07, H / 2, 3.60, false);
+      addBox(0.14, 0.45, 1.20, matWall, -0.07, H - 0.225, 1.35, false); // Header over Dining Room opening
+
+      // East Dinette Wall (x = 7.50) — partial subtle backdrop
+      addBox(0.14, H, 5.20, matWall, 7.57, H / 2, 2.60, false);
+
+      // --- EXPOSED RED-BROWN BRICK CHIMNEY (exact after-demo.json position: x=3.95..4.50, z=2.20..2.85) ---
+      addBox(0.58, H, 0.68, matBrick, 4.24, H / 2, 2.52);
+
+      // --- RECLAIMED RUSTIC DARK WOOD CEILING BEAM (spanning West Wall -> Brick Chimney -> Dinette) ---
+      addBox(7.55, 0.24, 0.22, matBeam, 3.75, H - 0.12, 2.52);
+
+      // --- NORTH PERIMETER CABINETRY (z = 0..0.62, x = 0..4.50) ---
+      // Beadboard backsplash
+      addBox(4.48, 0.56, 0.02, matBeadboard, 2.24, 1.20, 0.01, false);
+      // Curved/tall quartzite slab backsplash behind 36" range
+      addBox(1.06, 0.78, 0.025, matQuartzite, 1.65, 1.30, 0.02, false);
+
+      // Base cabinets left of range (x = 0.02..1.18)
+      addBox(1.16, 0.88, 0.60, matSage, 0.60, 0.44, 0.31);
+      addBox(1.18, 0.04, 0.63, matQuartzite, 0.60, 0.90, 0.32);
+
+      // Base cabinets between range & sink (x = 2.12..2.72)
+      addBox(0.60, 0.88, 0.60, matSage, 2.42, 0.44, 0.31);
+      addBox(0.62, 0.04, 0.63, matQuartzite, 2.42, 0.90, 0.32);
+
+      // Sink base + White Fireclay Apron-Front Farmhouse Sink (x = 2.72..3.58)
+      addBox(0.86, 0.64, 0.60, matSage, 3.15, 0.32, 0.31);
+      addBox(0.84, 0.24, 0.62, matPorcelain, 3.15, 0.77, 0.33); // Apron sink
+      addBox(0.74, 0.02, 0.46, matDarkGlass, 3.15, 0.885, 0.31, false); // Sink basin depth illusion
+      // Brass gooseneck faucet
+      addBox(0.03, 0.34, 0.03, matBrass, 3.15, 1.07, 0.08);
+      addBox(0.03, 0.03, 0.16, matBrass, 3.15, 1.24, 0.15);
+
+      // Base cabinets right of sink (x = 3.58..4.48)
+      addBox(0.90, 0.88, 0.60, matSage, 4.03, 0.44, 0.31);
+      addBox(0.92, 0.04, 0.63, matQuartzite, 4.03, 0.90, 0.32);
+
+      // Upper sage cabinets + Custom Wood Mantel Range Hood
+      addBox(0.92, 0.96, 0.34, matSage, 0.62, 1.98, 0.18); // Left upper
+      addBox(0.96, 0.06, 0.38, matSageTrim, 0.62, 2.48, 0.19); // Crown
+      addBox(1.04, 0.80, 0.46, matSage, 1.65, 2.08, 0.24); // Painted Mantel Hood
+      addBox(1.10, 0.07, 0.50, matSageTrim, 1.65, 1.68, 0.25); // Hood trim ledge
+      addBox(0.38, 0.96, 0.34, matSage, 2.34, 1.98, 0.18); // Narrow upper left of window
+      addBox(0.68, 0.96, 0.34, matSage, 4.12, 1.98, 0.18); // Right upper
+
+      // Brass pulls on perimeter cabinets
+      [0.60, 2.42, 3.00, 3.30, 4.03].forEach((px) => {
+        addBox(0.11, 0.018, 0.02, matBrass, px, 0.72, 0.62);
+      });
+
+      // --- FORNO TORINO 36" WHITE + ANTIQUE BRASS FRENCH-DOOR INDUCTION RANGE (x = 1.65, width = 0.91m) ---
+      addBox(0.91, 0.90, 0.66, matWhiteAppliance, 1.65, 0.45, 0.34);
+      addBox(0.89, 0.02, 0.58, matDarkGlass, 1.65, 0.91, 0.33); // Induction glass top
+      // Twin French Oven Doors with dark windows + antique brass vertical handles
+      addBox(0.42, 0.52, 0.03, matWhiteAppliance, 1.43, 0.46, 0.68);
+      addBox(0.42, 0.52, 0.03, matWhiteAppliance, 1.87, 0.46, 0.68);
+      addBox(0.26, 0.34, 0.02, matDarkGlass, 1.41, 0.46, 0.695);
+      addBox(0.26, 0.34, 0.02, matDarkGlass, 1.89, 0.46, 0.695);
+      addBox(0.022, 0.40, 0.035, matBrass, 1.60, 0.46, 0.71); // Left brass handle
+      addBox(0.022, 0.40, 0.035, matBrass, 1.70, 0.46, 0.71); // Right brass handle
+      // 7 Antique Brass Knobs along control fascia
+      for (let k = 0; k < 7; k++) {
+        const kx = 1.28 + k * 0.123;
+        const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.03, 16), matBrass);
+        knob.rotation.x = Math.PI / 2;
+        knob.position.set(kx, 0.81, 0.685);
+        scene.add(knob);
+      }
+
+      // --- WEST WALL: FORNO MADERNO 60" WHITE + ANTIQUE BRASS SPLIT FRIDGE/FREEZER (x = 0, z = 3.55, width = 1.52m) ---
+      // Flanking sage-green floor-to-ceiling pantry cabinets
+      addBox(0.68, 2.38, 0.74, matSage, 0.34, 1.19, 2.38); // North pantry
+      addBox(0.68, 2.38, 0.88, matSage, 0.34, 1.19, 4.74); // South pantry
+      addBox(0.70, 0.28, 3.22, matSageTrim, 0.35, 2.50, 3.58); // Top soffit/crown across pantry wall
+      // 60" Split Fridge/Freezer Twin Pair (z = 2.79..4.31)
+      addBox(0.70, 2.16, 1.52, matSteelTrim, 0.35, 1.08, 3.55); // Built-in louvered trim frame
+      addBox(0.04, 1.68, 0.70, matWhiteAppliance, 0.70, 1.08, 3.18); // Left tall white door
+      addBox(0.04, 1.68, 0.70, matWhiteAppliance, 0.70, 1.08, 3.92); // Right tall white door
+      addBox(0.035, 0.92, 0.025, matBrass, 0.74, 1.15, 3.49); // Left antique brass handle
+      addBox(0.035, 0.92, 0.025, matBrass, 0.74, 1.15, 3.61); // Right antique brass handle
+
+      // --- CENTER FARMHOUSE KITCHEN ISLAND (2.20m x 1.05m, centered x=2.35, z=2.70) ---
+      addBox(2.14, 0.88, 0.88, matSage, 2.35, 0.44, 2.66);
+      addBox(2.26, 0.05, 1.08, matQuartzite, 2.35, 0.905, 2.72); // Overhang on south side for stools
+      // 3 Wood & Leather Counter Stools along South side of island
+      [1.65, 2.35, 3.05].forEach((sx) => {
+        const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.06, 20), matLeather);
+        seat.position.set(sx, 0.65, 3.28);
+        seat.castShadow = true;
+        scene.add(seat);
+        addBox(0.32, 0.16, 0.035, matDarkWood, sx, 0.84, 3.46); // Curved-style backrest
+        addBox(0.03, 0.22, 0.03, matDarkWood, sx - 0.11, 0.74, 3.44);
+        addBox(0.03, 0.22, 0.03, matDarkWood, sx + 0.11, 0.74, 3.44);
+        [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]].forEach(([dx, dz]) => {
+          addBox(0.03, 0.64, 0.03, matDarkWood, sx + dx, 0.32, 3.28 + dz);
+        });
+      });
+
+      // 3 Vintage Ribbed Amber-Glass Pendant Lights over Island
+      [1.65, 2.35, 3.05].forEach((px) => {
+        const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.76, 8), matBrass);
+        chain.position.set(px, 2.27, 2.70);
+        scene.add(chain);
+        const shade = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 16), matAmberGlass);
+        shade.scale.set(1, 1.25, 1);
+        shade.position.set(px, 1.82, 2.70);
+        scene.add(shade);
+      });
+
+      // --- DINETTE FARMHOUSE TABLE (East of Brick Chimney, x = 5.95, z = 2.65) ---
+      addBox(1.50, 0.05, 0.92, matDarkWood, 5.95, 0.76, 2.65);
+      [[-0.66, -0.38], [0.66, -0.38], [-0.66, 0.38], [0.66, 0.38]].forEach(([dx, dz]) => {
+        addBox(0.06, 0.74, 0.06, matDarkWood, 5.95 + dx, 0.37, 2.65 + dz);
+      });
+
+      // --- Camera Presets ---
+      const PRESETS = {
+        hero:    { pos: [5.55, 1.82, 4.85], target: [2.10, 1.10, 1.35] },
+        range:   { pos: [2.25, 1.48, 2.05], target: [2.10, 1.05, 0.20] },
+        fridge:  { pos: [2.85, 1.55, 3.55], target: [0.40, 1.15, 3.55] },
+        dinette: { pos: [0.95, 1.75, 1.35], target: [4.25, 1.15, 2.60] },
+        top:     { pos: [3.20, 8.80, 3.20], target: [3.20, 0.00, 2.40] }
+      };
+
+      let anim = null;
+      function flyTo(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        anim = {
+          startPos: camera.position.clone(),
+          endPos: new THREE.Vector3(...p.pos),
+          startTarget: controls.target.clone(),
+          endTarget: new THREE.Vector3(...p.target),
+          t: 0
+        };
+        document.querySelectorAll(".cam-btn").forEach((b) =>
+          b.classList.toggle("active", b.dataset.cam === key)
+        );
+      }
+
+      document.querySelectorAll(".cam-btn").forEach((btn) =>
+        btn.addEventListener("click", () => flyTo(btn.dataset.cam))
+      );
+
+      // Cancel preset flight if user grabs the camera
+      controls.addEventListener("start", () => { anim = null; });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function tick() {
+        requestAnimationFrame(tick);
+        if (anim) {
+          anim.t = Math.min(1, anim.t + 0.045);
+          const ease = 1 - Math.pow(1 - anim.t, 3);
+          camera.position.lerpVectors(anim.startPos, anim.endPos, ease);
+          controls.target.lerpVectors(anim.startTarget, anim.endTarget, ease);
+          if (anim.t >= 1) anim = null;
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      tick();
+    </script>
+  </body>
+</html>
