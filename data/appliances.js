@@ -1101,11 +1101,251 @@ window.APPLIANCE_CATALOG = [
   {
     id: "dishwasher",
     name: "Dishwasher",
-    subtitle: "24″ Panel-Ready or Ultra-Quiet Integrated",
-    status: "upcoming",
+    subtitle: "24″ Panel-Ready · Zero Visible Controls · Deep 3rd Rack",
+    status: "ready",
     description:
-      "Panel-ready dishwashers blend seamlessly into farmhouse shaker cabinetry with matching brass pulls.",
-    tiers: []
+      "Fully integrated 24″ standard-door panel-ready dishwashers that disappear completely behind your sage shaker cabinet front and antique brass pull. Curated around superior plastic drying (CrystalDry™ / StarDry™ / AutoOpen), deep 3rd racks for utensils & mugs, and whisper-quiet open-concept operation across Greater Montreal (QC).",
+    comparisonRows: [
+      { key: "dryingTech", label: "Plastic Drying Tech" },
+      { key: "thirdRack", label: "3rd Rack Design" },
+      { key: "noiseLevel", label: "Sound Level (dBA)" },
+      { key: "controlsIndicator", label: "Hidden Controls & Floor Light" },
+      { key: "farmhouseFit", label: "Sage Cabinet Integration" },
+      { key: "canadaAvailability", label: "Greater Montreal Dealers (QC)" }
+    ],
+    tiers: [
+      {
+        tier: 1,
+        tierLabel: "Tier 1 · Value Panel-Ready",
+        tierSummary: "$1,249 – $1,799 CAD — choose Bosch's entry panel-ready reliability or step up to KitchenAid's ultra-quiet 39 dBA & deepest FreeFlex™ 3rd rack.",
+        options: [
+          {
+            id: "bosch-shv53cm3n",
+            badge: "Best Value · Entry German",
+            diffHighlight: "Lowest-cost reliable panel-ready entry ($1,249 CAD) with full stainless tub, 3rd rack, and AquaStop leak protection.",
+            brand: "Bosch 300 Series",
+            model: "24″ Custom Panel-Ready Top-Control Dishwasher",
+            sku: "SHV53CM3N",
+            image: "images/bosch-shv53cm3n.webp",
+            priceCAD: 1249,
+            priceNote: "~$1,099 – $1,249 CAD across QC dealers (custom sage panel supplied by cabinetmaker)",
+            dryingTech: "PureDry™ condensation drying (sanitize heat, no zeolite or auto-open)",
+            thirdRack: "Standard 3rd Rack for flatware, spatulas & utensils",
+            noiseLevel: "46 dBA (quiet conversation level)",
+            controlsIndicator: "Zero visible front controls · Red InfoLight® beam on herringbone floor",
+            farmhouseFit:
+              "Flush custom shaker panel + brass pull hides the dishwasher completely beside your apron farmhouse sink.",
+            canadaAvailability:
+              "JC Perreault (Laval / MTL), Corbeil Électroménagers, Tanguay, Home Depot Canada, Éconoplus",
+            pros: [
+              "Unbeatable sub-$1,300 CAD price for a true panel-ready Bosch",
+              "Full stainless-steel tub + 24/7 AquaStop® leak protection over hardwood floors",
+              "Zero visible controls with red floor InfoLight® so you know when it's running"
+            ],
+            cons: [
+              "PureDry™ leaves some moisture on plastic containers (no CrystalDry™ or AutoOpen)",
+              "Shallow flatware 3rd rack (won't fit mugs or small bowls)",
+              "46 dBA is slightly louder than the 39–42 dBA models above it"
+            ],
+            url: "https://www.bosch-home.ca"
+          },
+          {
+            id: "kitchenaid-kdtf924ppa",
+            badge: "39 dBA · Deepest 3rd Rack",
+            diffHighlight: "Whisper-quiet 39 dBA + KitchenAid's FreeFlex™ deep angled 3rd rack (fits 6″ mugs & bowls with dedicated wash jets) + Auto-Open drying.",
+            brand: "KitchenAid",
+            model: "24″ Panel-Ready 39 dBA Dishwasher w/ FreeFlex™ 3rd Rack",
+            sku: "KDTF924PPA",
+            image: "images/kitchenaid-kdtf924ppa.jpg",
+            priceCAD: 1799,
+            priceNote: "$1,799.99 CAD at JC Perreault & Home Depot CA (often drops on bundle promos)",
+            dryingTech: "ProDry™ heating element + Automatic Door-Open drying for plastics",
+            thirdRack: "FreeFlex™ Deep Angled 3rd Rack w/ rotating wash jets (fits 6″ glasses, mugs & bowls)",
+            noiseLevel: "39 dBA (virtually silent in open kitchen/dinette)",
+            controlsIndicator: "Zero visible front controls · Flush top-edge touch bar + subtle status LED",
+            farmhouseFit:
+              "True flush cabinet-depth install hides behind your sage shaker door; 39 dBA keeps the open dinette peaceful.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers, Home Depot Canada, Dufresne",
+            pros: [
+              "Deepest 3rd rack in its class — holds coffee mugs, ramekins & 6″ glasses with its own spray jets",
+              "Whisper-quiet 39 dBA rating (quieter than Bosch 800)",
+              "Auto-open door + heated ProDry™ dries plastics far better than Bosch 300"
+            ],
+            cons: [
+              "Auto-open vents warm steam under the countertop (ensure countertop underside is sealed)",
+              "Slightly shorter long-term parts/longevity track record than Miele or Bosch 800",
+              "No zeolite mineral drying (relies on heater + door pop)"
+            ],
+            url: "https://www.kitchenaid.ca"
+          }
+        ]
+      },
+      {
+        tier: 2,
+        tierLabel: "Tier 2 · Balanced Sweet Spot",
+        tierSummary: "$2,199 – $2,499 CAD — Bosch 800's mineral CrystalDry™ (best closed-door plastic drying) vs. Miele's 20-year German chassis.",
+        options: [
+          {
+            id: "bosch-shv78cm3n",
+            badge: "★ Top Pick · CrystalDry™ Plastics",
+            diffHighlight: "Patented Zeolite CrystalDry™ dries plastics bone-dry WITHOUT popping the door open (protects your sage cabinetry & quartz edge).",
+            brand: "Bosch 800 Series",
+            model: "24″ Panel-Ready Dishwasher w/ CrystalDry™ & PowerControl™",
+            sku: "SHV78CM3N",
+            image: "images/bosch-shv78cm3n.webp",
+            priceCAD: 2199,
+            priceNote: "$2,199 CAD at JC Perreault (MSRP $2,495 CAD · strong Quebec bundle rebates)",
+            dryingTech: "CrystalDry™ (zeolite mineral converts moisture into 176°F dry heat — 60% better on plastics)",
+            thirdRack: "Flexible 3rd Rack w/ fold-down side wings for bowls, ramekins & bulky utensils",
+            noiseLevel: "42 dBA (whisper-quiet)",
+            controlsIndicator: "Zero visible front controls · Crisp red InfoLight® floor beam + Home Connect Wi-Fi",
+            farmhouseFit:
+              "Zero-steam closed-door CrystalDry™ protects painted sage shaker doors from moisture while blending 100% flush.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers, Tanguay, Home Depot Canada",
+            pros: [
+              "Gold-standard closed-door plastic drying via CrystalDry™ (zero steam vented onto painted cabinets)",
+              "PowerControl™ lower spray arm targets baked-on pans in specific quadrants",
+              "Flexible 3rd rack with expandable wings + rock-solid Quebec Bosch service network"
+            ],
+            cons: [
+              "Third rack is slightly shallower than KitchenAid FreeFlex™ for tall coffee mugs",
+              "InfoLight® shows only a red dot (no projected countdown timer like Benchmark/Thermador)",
+              "Custom sage cabinet panel & brass pull sold separately by cabinetmaker"
+            ],
+            url: "https://www.bosch-home.ca"
+          },
+          {
+            id: "miele-g5056scvi",
+            badge: "20-Year German Build Entry",
+            diffHighlight: "Miele's entry panel-ready chassis tested for 20 years of daily use + 58-minute QuickIntenseWash cycle.",
+            brand: "Miele",
+            model: "G 5056 SCVi Active 24″ Fully Integrated Panel-Ready",
+            sku: "G 5056 SCVi",
+            image: "images/miele-g5056scvi.png",
+            priceCAD: 2499,
+            priceNote: "$2,499 CAD MSRP (often ~$2,249 CAD during Miele 10% off Quebec events)",
+            dryingTech: "CleanAir™ condensation drying (no AutoOpen fan on 5000 Active series)",
+            thirdRack: "Miele Original 3D Cutlery Tray (dedicated slots keep silverware spotless)",
+            noiseLevel: "44 dBA",
+            controlsIndicator: "Zero visible front controls · Top-edge push controls w/ amber time display",
+            farmhouseFit:
+              "ComfortClose door stays open at any angle with your custom sage shaker panel attached.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Germain Larivière (Laval / Brossard DIX30), Miele Experience Centre Montreal",
+            pros: [
+              "Engineered & tested for a 20-year lifespan (10,000 operating hours)",
+              "58-minute QuickIntenseWash delivers a full clean-and-dry in under an hour",
+              "ComfortClose hinges balance heavy custom shaker wood panels effortlessly"
+            ],
+            cons: [
+              "Lacks AutoOpen drying (plastics won't dry as well as Bosch 800 CrystalDry™ or Miele G 7266)",
+              "No Wi-Fi or AutoDos on the 5000 Active series",
+              "44 dBA is slightly louder than Bosch 800 (42) or KitchenAid (39)"
+            ],
+            url: "https://www.miele.ca"
+          }
+        ]
+      },
+      {
+        tier: 3,
+        tierLabel: "Tier 3 · Luxury Integrated",
+        tierSummary: "$2,999 – $3,299 CAD — Thermador Sapphire (Zeolite StarDry™ + water softener), Monogram (39 dBA + built-in hard-food disposer), or Miele G 7266 (39 dBA + 3D MultiFlex).",
+        options: [
+          {
+            id: "thermador-dwhd770wpr",
+            badge: "StarDry™ Zeolite + Water Softener",
+            diffHighlight: "Zeolite mineral plastic drying + built-in water softener + projected floor countdown timer + eligible for Thermador 'One-Two-Free' promo.",
+            brand: "Thermador",
+            model: "Sapphire® 24″ Panel-Ready Dishwasher w/ StarDry™",
+            sku: "DWHD770WPR",
+            image: "images/thermador-dwhd770wpr.webp",
+            priceCAD: 2999,
+            priceNote: "~$2,999 CAD MSRP (or FREE/heavily discounted in Thermador One-Two-Free QC kitchen bundle)",
+            dryingTech: "StarDry™ w/ Zeolite mineral heat (bone-dry plastics w/ closed door, zero cabinet steam)",
+            thirdRack: "Chef's Tool Drawer® 3rd Rack (deep customizable trays for large utensils & ramekins)",
+            noiseLevel: "42 dBA (whisper-quiet)",
+            controlsIndicator: "Zero visible front controls · Time Remaining projected onto herringbone floor + Sapphire Glow® interior lights",
+            farmhouseFit:
+              "Disappears completely into sage cabinetry, projects crisp time-remaining onto your herringbone oak floor, and lights up sapphire/white inside when opened.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Germain Larivière (Laval / Brossard DIX30), Tanguay",
+            pros: [
+              "Zeolite StarDry™ dries plastics completely with zero steam vented onto painted sage doors",
+              "Built-in water softener eliminates cloudy film on glassware",
+              "Floor time-remaining projection + interior lighting + eligible for Thermador package promos"
+            ],
+            cons: [
+              "Higher standalone price (~$3k) unless bundled with Thermador range/fridge/ovens",
+              "42 dBA is quiet, though Miele G 7266 & KitchenAid hit 39 dBA",
+              "Custom sage cabinet panel & handle sold separately"
+            ],
+            url: "https://www.thermador.ca"
+          },
+          {
+            id: "monogram-zdt985sinii",
+            badge: "39 dBA · Built-In Food Disposer",
+            diffHighlight: "Only true panel-ready dishwasher with a built-in Piranha™ hard-food disposer (3,600 RPM stainless chopper) + 39 dBA + 90+ jets + Max Dry.",
+            brand: "Monogram",
+            model: "24″ Fully Integrated Panel-Ready Dishwasher w/ Hard Food Disposer",
+            sku: "ZDT985SINII",
+            image: "images/monogram-zdt985sinii.jpg",
+            priceCAD: 3199,
+            priceNote: "~$3,199 CAD MSRP (ZDT925SINII without Max Dry ~$2,999 CAD · Monogram QC bundle promos)",
+            dryingTech: "Max Dry™ heated fan-assisted drying system (dries plastics & glassware thoroughly)",
+            thirdRack: "Full-width 3rd Rack w/ removable caddy + 90+ wash jets (incl. bottle & silverware jets)",
+            noiseLevel: "39 dBA (whisper-quiet even with internal food disposer)",
+            controlsIndicator: "Zero visible front controls · Hidden top-edge touch controls + floor status LED + LED interior lights",
+            farmhouseFit:
+              "Disappears completely behind a custom sage shaker door & brass pull while eliminating frequent manual filter rinsing.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers, Germain Larivière, Canadian Appliance Source",
+            pros: [
+              "Built-in Piranha™ hard-food disposer pulverizes leftover plate scraps (rare in panel-ready units)",
+              "Whisper-quiet 39 dBA rating + 90+ targeted jets including bottle-wash and silverware jets",
+              "Max Dry™ fan-assisted drying handles plastics cleanly without cracking the door open"
+            ],
+            cons: [
+              "Chopper blade adds a moving wear part compared to passive mesh filters on Bosch/Miele",
+              "3rd rack is less customizable for tall mugs/stemware than Miele 3D MultiFlex or KitchenAid FreeFlex",
+              "Premium ~$3,199 CAD price point (best value if bundled in a Monogram/GE suite)"
+            ],
+            url: "https://www.monogram.ca"
+          },
+          {
+            id: "miele-g7266scvi",
+            badge: "39 dBA · AutoOpen + 3D MultiFlex",
+            diffHighlight: "Whisper-quiet 39 dBA, 3D MultiFlex sliding/drop-down 3rd tray (fits espresso cups & tall wine stems), fan-assisted AutoOpen drying & 20-year build.",
+            brand: "Miele",
+            model: "G 7266 SCVi 24″ Fully Integrated Panel-Ready",
+            sku: "G 7266 SCVi",
+            image: "images/miele-g7266scvi.png",
+            priceCAD: 3299,
+            priceNote: "$3,299 CAD MSRP (frequently ~$2,969 CAD during Miele Quebec 10% off events)",
+            dryingTech: "SensorDry + AutoOpen Drying w/ cool-air fan (dries plastics cleanly & protects cabinetry)",
+            thirdRack: "3D MultiFlex Tray (left/right sections slide & lower to fit espresso cups, bowls & tall stemware)",
+            noiseLevel: "39 dBA (library-quiet for open-concept living)",
+            controlsIndicator: "Zero visible front controls · DirectSelect top-edge display + Miele@home Wi-Fi",
+            farmhouseFit:
+              "Flagship German precision hidden behind your sage shaker door — cool-air fan buffers steam when AutoOpen cracks the door.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Germain Larivière (Laval / Brossard DIX30), Miele Experience Centre Montreal",
+            pros: [
+              "Best-in-class 3D MultiFlex 3rd tray adapts to espresso cups, bowls & tall wine glasses",
+              "AutoOpen + cool-air fan + SensorDry delivers spotless, dry plastics every cycle",
+              "39 dBA ultra-quiet + 20-year German longevity (often eligible for 10-yr warranty promos in QC)"
+            ],
+            cons: [
+              "Highest price point ($3,299 CAD MSRP; ~$2,969 on promo)",
+              "No AutoDos PowerDisk on G 7266 (requires stepping up to G 7166/G 7566)",
+              "Strict MAP pricing — discounts mainly happen during Miele national promo windows"
+            ],
+            url: "https://www.miele.ca"
+          }
+        ]
+      }
+    ]
   },
   {
     id: "microwave",
