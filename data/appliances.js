@@ -1092,11 +1092,221 @@ window.APPLIANCE_CATALOG = [
   {
     id: "hood",
     name: "Range Hood / Insert",
-    subtitle: "36″–42″ Custom Wood or Plaster Mantel Insert",
-    status: "upcoming",
+    subtitle: "36″ Concealed Mantel Insert · 600 CFM w/ QC Code Ready",
+    status: "ready",
     description:
-      "The farmhouse visual anchor above an induction surface. We will compare quiet, high-CFM concealed hood inserts suitable for Quebec make-up air codes.",
-    tiers: []
+      "Concealed 34″–36″ stainless steel power-pack inserts designed to disappear inside your custom sage wood farmhouse mantel hood above the 36″ induction range. Focused on dishwasher-safe stainless baffle filters, quiet operation, and 600–650 CFM blowers with built-in Code Ready / ACT™ CFM-reducers for Quebec make-up air rules.",
+    comparisonRows: [
+      { key: "airflowCode", label: "Airflow & QC Make-Up Air" },
+      { key: "noiseLevel", label: "Quietness (Sones)" },
+      { key: "filters", label: "Grease Filters" },
+      { key: "controlsLights", label: "Controls & LED Lighting" },
+      { key: "cabinetFit", label: "36″ Wood Mantel Cutout Fit" },
+      { key: "canadaAvailability", label: "Greater Montreal Dealers (QC)" }
+    ],
+    tiers: [
+      {
+        tier: 1,
+        tierLabel: "Tier 1 · Value Inserts",
+        tierSummary: "$699 – $999 CAD — Montreal-brand Forno 450 CFM entry or Quebec-engineered BEST (Broan-Venmar) 650 CFM w/ Code Ready™ & SmartSense®.",
+        options: [
+          {
+            id: "forno-frhre5346-36",
+            badge: "Budget Entry · Baffle Filters",
+            diffHighlight: "Lowest-cost 36″ concealed insert ($699 CAD) with dishwasher-safe stainless steel baffle filters from Montreal-based Forno.",
+            brand: "Forno",
+            model: "Frassanito 36″ Built-In Range Hood Insert",
+            sku: "FRHRE5346-36",
+            image: "images/forno-frhre5346-36.jpg",
+            priceCAD: 699,
+            priceNote: "~$549 – $699 CAD on sale (MSRP $999 CAD · Home Depot CA / Forno QC)",
+            airflowCode: "450 CFM (3-speed) · No software CFM-reducer (moderate draw for induction)",
+            noiseLevel: "~1.5 – 6.0 sones (quiet on Speed 1, noticeable on Speed 3)",
+            filters: "Dishwasher-safe commercial stainless steel baffle filters",
+            controlsLights: "Mechanical push-button controls + 3 surface LED lights",
+            cabinetFit:
+              "36″ nominal insert drops cleanly into a custom 36″ sage wood mantel hood (check exact liner framing).",
+            canadaAvailability:
+              "Home Depot Canada, Canadian Appliance Source (MTL / Laval), Home Outlet Direct (Forno HQ in Montreal)",
+            pros: [
+              "Unbeatable sub-$700 CAD price with real dishwasher-safe stainless baffle filters",
+              "Simple, reliable mechanical push-button switches with zero complex touchboards",
+              "450 CFM is plenty for everyday induction cooking & simmering"
+            ],
+            cons: [
+              "No built-in Code Ready CFM-limiter (450 CFM may still need make-up air check in tight homes)",
+              "Louder at max speed than BEST or Zephyr inserts",
+              "No auto heat-sensing or remote control"
+            ],
+            url: "https://forno.ca"
+          },
+          {
+            id: "best-hbn1366ss",
+            badge: "QC Value Pick · Code Ready™",
+            diffHighlight: "650 Max CFM w/ built-in Code Ready™ (limits to 300/400 CFM for QC code), SmartSense® auto heat sensor & < 1 sone quiet low speed — for $999 CAD.",
+            brand: "BEST (Broan-Venmar)",
+            model: "HBN1 Series 36″ Built-In Power Pack Insert",
+            sku: "HBN1366SS",
+            image: "images/best-hbn1366ss.png",
+            priceCAD: 999,
+            priceNote: "~$999 CAD at Corbeil & Quebec dealers (Broan-Venmar HQ in Drummondville, QC)",
+            airflowCode: "650 Max CFM w/ Code Ready™ Technology (installer can cap at 300 or 400 CFM for QC code)",
+            noiseLevel: "< 1.0 sone on low speed (whisper-quiet everyday simmering)",
+            filters: "Dishwasher-safe hybrid stainless steel baffle filters w/ quick-release latches",
+            controlsLights: "4-speed electronic touch + SmartSense® auto heat-detection + Wi-Fi/voice + warm dimmable LEDs",
+            cabinetFit:
+              "36″ custom liner insert w/ EZ1 one-person mounting brackets — protects the underside of your wood mantel.",
+            canadaAvailability:
+              "Corbeil Électroménagers (MTL / Laval / Brossard), JC Perreault, Signature Bachand, Tanguay",
+            pros: [
+              "Code Ready™ lets your installer cap CFM at 300 or 400 CFM if Quebec code requires it",
+              "SmartSense® automatically ramps fan speed up when searing on induction",
+              "Broan-Venmar is engineered in Drummondville, QC — parts & service are effortless locally"
+            ],
+            cons: [
+              "Hybrid baffle filters have fine mesh backing behind the steel bars (slightly more rinsing than solid pro baffles)",
+              "Exposed underside control buttons (though hidden up inside the mantel)",
+              "Slightly louder at full 650 CFM boost than HBN65 or Vent-A-Hood"
+            ],
+            url: "https://bestrangehoods.com"
+          }
+        ]
+      },
+      {
+        tier: 2,
+        tierLabel: "Tier 2 · Balanced Sweet Spot",
+        tierSummary: "$1,399 – $1,779 CAD — BEST HBN65 (< 0.3 sones perimeter aspiration) vs. Zephyr Monsoon I (pro solid baffles + ACT™ 600/390/290 CFM).",
+        options: [
+          {
+            id: "best-hbn65366ss",
+            badge: "Ultra-Quiet < 0.3 Sones",
+            diffHighlight: "Virtually silent (< 0.3 sones on low!) with sleek stainless perimeter aspiration panel, 650 CFM + Code Ready™ & SmartSense® — stocked at JC Perreault.",
+            brand: "BEST (Broan-Venmar)",
+            model: "HBN65 Series 36″ Ultra-Quiet Built-In Insert",
+            sku: "HBN65366SS",
+            image: "images/best-hbn65366ss.png",
+            priceCAD: 1399,
+            priceNote: "~$1,399 CAD at JC Perreault (Laval / Greater MTL)",
+            airflowCode: "650 Max CFM w/ Code Ready™ Technology (programmable to 300 or 400 CFM for QC make-up air)",
+            noiseLevel: "< 0.3 sones on low speed (virtually inaudible in open kitchen/dinette)",
+            filters: "Perimeter aspiration stainless panel hiding dishwasher-safe grease filters behind a clean flat surface",
+            controlsLights: "Capacitive touch slider + SmartSense® auto heat sensor + dual strip LEDs + Wi-Fi",
+            cabinetFit:
+              "Flush 36″ stainless liner conceals completely inside a custom sage wood or plaster mantel hood.",
+            canadaAvailability:
+              "JC Perreault (Laval / Greater MTL), Corbeil Électroménagers, Germain Larivière",
+            pros: [
+              "Remarkably quiet (< 0.3 sones on low) — ideal for open-concept kitchen & dinette conversations",
+              "Flat stainless perimeter panel wipes clean in seconds and hides grease filters completely",
+              "650 CFM + Code Ready™ + SmartSense® auto-speed from Quebec's Broan-Venmar"
+            ],
+            cons: [
+              "Perimeter aspiration uses a hinged stainless panel over filters rather than visible pro baffles",
+              "Touch slider requires reaching under the hood (no handheld remote included)",
+              "Requires 8″ round ducting for best quietness at 650 CFM"
+            ],
+            url: "https://bestrangehoods.com"
+          },
+          {
+            id: "zephyr-ak9234bs",
+            badge: "★ Top Pick · Pro Baffles + ACT™",
+            diffHighlight: "Purpose-built 34-3/8″ insert for 36″ custom wood hoods with solid stainless pro baffles, 600 CFM + ACT™ (390/290 CFM), 6 speeds & wireless remote.",
+            brand: "Zephyr",
+            model: "Monsoon I 36″ (34″ Cutout) Built-In Hood Insert",
+            sku: "AK9234BS",
+            image: "images/zephyr-ak9234bs.jpg",
+            priceCAD: 1779,
+            priceNote: "$1,779 CAD sale at Branchaud QC (MSRP $1,979 CAD · JC Perreault / Germain Larivière)",
+            airflowCode: "600 CFM w/ ACT™ Airflow Control Technology (software limits to 390 or 290 CFM for QC code)",
+            noiseLevel: "1.2 sones on Speed 1 · 6.0 sones on Speed 6 (smooth 6-speed electronic ramp)",
+            filters: "3 heavy-duty dishwasher-safe pro stainless steel baffle filters (zero mesh)",
+            controlsLights: "6-speed electronic touch + included wireless remote + dual-level warm LumiLight LEDs",
+            cabinetFit:
+              "34-3/8″ width is engineered specifically to drop inside a 36″ custom wood mantel hood with 3/4″ side framing.",
+            canadaAvailability:
+              "Branchaud (QC), JC Perreault (Laval / Greater MTL), Germain Larivière (Laval / Brossard DIX30), Appliance Canada",
+            pros: [
+              "True solid commercial-style stainless baffle filters (zero mesh, pop straight into dishwasher)",
+              "ACT™ lets you cap airflow at 390 or 290 CFM for Quebec code without buying an external damper",
+              "Exact 34-3/8″ chassis fits 36″ custom sage wood hoods cleanly + includes wireless remote"
+            ],
+            cons: [
+              "Higher price ($1,779 CAD) than BEST HBN65 ($1,399 CAD)",
+              "No automatic heat sensor (uses 6-speed manual or wireless remote)",
+              "1.2 sones on low is quiet, though BEST HBN65 (< 0.3 sones) is slightly quieter at idle"
+            ],
+            url: "https://zephyronline.com"
+          }
+        ]
+      },
+      {
+        tier: 3,
+        tierLabel: "Tier 3 · Luxury Ventilation",
+        tierSummary: "$2,399 – $2,599 CAD — Bosch 800 (Hob-to-Hood induction sync + suite rebates) vs. Vent-A-Hood Magic Lung® (quietest centrifugal luxury capture).",
+        options: [
+          {
+            id: "bosch-hui86553uc",
+            badge: "Hob-to-Hood Sync · Bosch Suite",
+            diffHighlight: "Pairs wirelessly via Home Connect® with Bosch 800/Benchmark induction (auto-starts fan & lights when you cook) + qualifies for Bosch QC bundle rebates.",
+            brand: "Bosch 800 Series",
+            model: "36″ Custom Built-In Range Hood Insert",
+            sku: "HUI86553UC",
+            image: "images/bosch-hui86553uc.webp",
+            priceCAD: 2399,
+            priceNote: "~$2,399 CAD promo across QC (MSRP $3,449 CAD · eligible for Bosch suite rebates)",
+            airflowCode: "600 CFM 4-speed blower (optional recirculation or external make-up air kit available)",
+            noiseLevel: "Quiet 4-speed balanced internal blower (approx. 1.5 sones on low)",
+            filters: "Dishwasher-safe stainless steel baffle filters w/ clean-filter reminder LED",
+            controlsLights: "Touch controls + Home Connect® Hob-to-Hood sync + dual dimmable LEDs",
+            cabinetFit:
+              "36″ recessed custom cabinet insert designed for seamless integration inside a farmhouse wood mantel.",
+            canadaAvailability:
+              "Tanguay, Corbeil Électroménagers (MTL / Laval / Brossard), Meubles Domon, Best Buy Canada",
+            pros: [
+              "Home Connect® Hob-to-Hood sync auto-adjusts ventilation when paired with Bosch induction",
+              "Qualifies for Bosch Quebec 'Buy More, Save More' rebates alongside Bosch 800 dishwasher/wall oven",
+              "Dishwasher-safe stainless baffle filters with automatic filter-cleaning indicator"
+            ],
+            cons: [
+              "No built-in software CFM-reducer (unlike Zephyr ACT™ or BEST Code Ready™)",
+              "Expensive standalone ($2,399 promo / $3,449 MSRP) if not bundling Bosch appliances",
+              "Hob-to-Hood sync only works with compatible Bosch/Thermador cooktops"
+            ],
+            url: "https://www.bosch-home.ca"
+          },
+          {
+            id: "ventahood-bh234sld",
+            badge: "Magic Lung® · Quietest Luxury",
+            diffHighlight: "Patented 600 CFM Dual Magic Lung® centrifugal blower captures like a ~900 CFM baffled hood at whisper-quiet volume — zero filters to clog or catch fire.",
+            brand: "Vent-A-Hood",
+            model: "BH234SLD 34″ Magic Lung® Liner Insert (for 36″ Hood)",
+            sku: "BH234SLD",
+            image: "images/ventahood-bh234sld.jpg",
+            priceCAD: 2599,
+            priceNote: "~$2,199 – $2,599 CAD at Germain Larivière & luxury QC dealers (includes 600 CFM dual blower)",
+            airflowCode: "600 CFM Dual Magic Lung® (captures grease like ~900 CFM baffled hood while staying at 600 CFM)",
+            noiseLevel: "Industry-benchmark quietness (~4.4 sones even at full 600 CFM; whisper-quiet on low)",
+            filters: "Filterless centrifugal Magic Lung® housing (liquefies grease into a snap-out dishwasher-safe tray)",
+            controlsLights: "Discreet under-hood rotary/slide controls + warm recessed LED lighting + SensaSource® heat sensor",
+            cabinetFit:
+              "34-3/8″ heavy-gauge welded stainless liner engineered to fit seamlessly inside a 36″ custom wood/plaster mantel.",
+            canadaAvailability:
+              "Germain Larivière (Laval / Brossard DIX30), Appliance Canada, Trail Appliances",
+            pros: [
+              "Magic Lung® centrifugal blower pulls ~50% more effectively per CFM — 600 CFM performs like 900 CFM",
+              "Dramatically quieter at high speed than traditional baffled blowers",
+              "Zero grease-trap fire risk; snap-out blower housing & tray wash right in the dishwasher"
+            ],
+            cons: [
+              "Highest price tier (~$2,599 CAD) and often special-order lead time in Quebec",
+              "Requires dedicated 8″ ducting and slightly taller mantel interior clearance (12″+ height)",
+              "No software CFM-reducer below 600 CFM (single-blower 300 CFM B100 version is a separate SKU)"
+            ],
+            url: "https://ventahood.com"
+          }
+        ]
+      }
+    ]
   },
   {
     id: "dishwasher",
@@ -1348,12 +1558,21 @@ window.APPLIANCE_CATALOG = [
     ]
   },
   {
-    id: "microwave",
-    name: "Microwave / Speed Oven",
-    subtitle: "Built-In Drawer or Combi Steam/Speed Oven",
+    id: "washer",
+    name: "Washer",
+    subtitle: "27″ Front-Load Washer · Adjacent Laundry Room",
     status: "upcoming",
     description:
-      "Hidden island microwave drawers or built-in speed ovens to keep light quartz/quartzite countertops completely clear.",
+      "High-efficiency front-load washers for the adjacent laundry room — comparing vibration control, steam sanitize, auto-dosing, and reliability across Greater Montreal (QC) dealers.",
+    tiers: []
+  },
+  {
+    id: "dryer",
+    name: "Dryer",
+    subtitle: "27″ Electric Vented or Heat-Pump Dryer · Adjacent Laundry Room",
+    status: "upcoming",
+    description:
+      "Matching electric dryers (vented or ventless heat-pump) for the laundry room — comparing sensor dry accuracy, steam refresh, reversible doors, and quiet operation.",
     tiers: []
   }
 ];
